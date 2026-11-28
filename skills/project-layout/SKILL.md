@@ -28,7 +28,8 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 ├── migrate/main.go            // GENERATED: migrate.App(services.Server.Database, log.Println, services.Schema) (runs with go run ./migrate)
 ├── tests/                     // EVERY test of the repo
 ├── web/                       // the only output folder: no .build/, no edge/ at the root
-│   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/browser.wasm
+│   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm default; WEBTYP_FRONTEND=wasm opt-out)
+│   ├── workers/<name>/main.go // optional lazy TinyGo WASM compute Worker → /<name>.wasm + /<name>.worker.js (e.g. pdf.wasm)
 │   ├── server/main.go         // GENERATED (skill app-server-main): backend.Build + httpd.New + built.Mount → web/server/server
 │   ├── edge/main.go           // optional Worker → web/edge/edge.wasm + web/edge/edge.js
 │   └── public/                // the only thing served, to anyone: never a binary

@@ -43,6 +43,8 @@ flowchart TD
 - Anything suspicious is reported with `securityevent` (`Reporter.Report`), never as a printed line or a local event type.
 - A call to another system goes through `externalcalls` (record, then call), never straight from a rule.
 - A retry delay comes from `backoff`, never a hand-written loop.
+- A screen that must refresh when the server changes something listens to `view.BrowserDeps.Notices` (a topic, no data) and re-reads through its caller. The server sends it with `backend.Deps.Notices.Notify(userID, topic)`: appkit mounts `sse.UserNotices` at `appkit.NoticesPath`, one channel per signed-in user, nil in a Worker or without sign-in. A module declares its own one-method `Notifier`; a change in another module reaches it through the interface it already consumes (e.g. `WatchStaffAgenda`), never by naming that module's topic.
+  STATUS (remove this line when CLINICAL_AGENDA_LIVE_MASTER_PLAN closes): local with `replace`, not published.
 
 ## Open defects (each leaves when fixed)
 

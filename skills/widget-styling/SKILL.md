@@ -78,6 +78,16 @@ different answer, and one shipped an 800px-wide "Add row" bar.
 Same for `SlideDeck`, `MasterDetail`, `Sidebar`, `Flyout`, `Drawer`,
 `ControlBox`, `IconBox`, `Scroll`, `Cover`.
 
+A `Row` wraps when it does not fit; a header that must read as one line (icon +
+text column + chip) adds `OneLine()` and gives `Grow()` to the part that yields.
+STATUS (remove this line when CLINICAL_AGENDA_LIVE_MASTER_PLAN closes): `OneLine` is local, not published.
+
+Use `SkipOffscreen()` (`content-visibility: auto` + `contain-intrinsic-block-size: auto var(--control-height, …)`) on repeating framework containers (floor card, list row, page section) that do not wrap a `Flyout`, `Backdrop(Viewport)`, or `OnEdge` overhang.
+STATUS (remove this line when RENDER_RESOURCES_MASTER_PLAN closes): `SkipOffscreen` is local, not published.
+A horizontal strip that shows N whole children and slides to the next (two floor plans side by side, one on a phone)
+is `ScrollRow(gap)` + `PagesInView(n)`, with `On(css.Mobile, …, PagesInView(1))`; never a hand-written width.
+STATUS (remove this line when ROOM_MAP_MASTER_PLAN closes): `PagesInView` is local, not published.
+
 A recipe that already derives a treatment does not want a second one:
 `Button` derives hover, focus and press from its own family, so adding a
 `Cue(widget.Hover, …)` on top is redundant composition and `Validate()` may

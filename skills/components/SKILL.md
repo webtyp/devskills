@@ -50,6 +50,12 @@ func (c *RangeSlider) WidgetKind() widget.Kind { return widget.Region }
 2. `&rangeslider.RangeSlider{},` in the `RenderCSS()` slice;
 3. `"rangeslider": &rangeslider.RangeSlider{},` in `TestKindAllowsEveryState`.
 
+## Off-screen cost is not the component's
+
+A component never decides to unmount itself or to skip rendering when off screen: the chassis and `widget/style` do it for every component at once (skill **wasm**, «What is not on screen costs nothing»).
+
+Screens and steps inside a screen are mounted only while current: `layout.NewDeck` for the screens that slide (`platformd`), `layout.NewStepDeck` for the steps of a screen; never a hand-written `dom.Show` per step. On return, `dom` runs `Init` again, then `Render`, so every `Init` must be repeatable: long-lived subscriptions go in the constructor, timers stop in `ctx.OnCleanup`. STATUS (remove this line when RENDER_RESOURCES_MASTER_PLAN closes): `layout.Deck` is local, not published.
+
 ## Tests
 
 Only behaviour (keyboard, selection, events, ARIA contract) — never the look (**testing** → «What deserves a test»). The stylesheet is validated by the conformance registration above, not by a per-component test.

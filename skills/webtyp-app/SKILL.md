@@ -12,6 +12,12 @@ description: The global webtyp MCP daemon — starting it, starting a project he
 - Tools are registered once at startup and self-describe via `tools/list`; `browser_*` tools answer "not ready" until a project is active.
 - The human runs `webtyp dev` (TUI, SSE log viewer).
 
+## After every change — look before saying it works (owner rule, 2026-11-23)
+
+When a change is done, read `app_get_logs` (build and server lines) and the browser's `browser_get_console` and
+`browser_get_errors` through the webtyp MCP, and open the screen the change touches. A change is not finished while a
+build fails, a panic shows or the screen was not looked at; a daemon that did not rebuild is `restart_development`.
+
 ## IDE config — written automatically at startup (`app.ConfigureIDEs`)
 
 | IDE | File |

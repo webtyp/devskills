@@ -28,6 +28,7 @@ Long chats grow until the agent loses focus; the owner prefers to **start a new 
 - **How to verify:** the commands (`gotest` per repo) and the live steps.
 - **What is left:** open questions, or the next phase with its exact steps (publish order, `replace` to drop, skill STATUS lines to delete).
 - **No stale lines:** a row or cause that described the old state («today it does X», «falta reiniciar») is rewritten or removed in the same turn.
+- **Work in progress is written before the code** (owner rule, 2026-11-21): before editing code, the phase row says `en curso: <files being changed> · <what is done / what is left>` and is saved; updated after each small step. If the session ends mid-change (tokens, crash), the next agent finds the half-done files and the next step in the master, never only in the chat.
 
 ## Fixed format (sections in this order, no others)
 
