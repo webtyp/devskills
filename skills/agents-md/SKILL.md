@@ -5,6 +5,8 @@ description: The AGENTS.md every repo carries at its root for execution agents �
 
 # AGENTS.md — the executor's rules, once per repo
 
+STATUS (remove this line when WASM_LIBRARIES_MASTER_PLAN closes): decided and implemented locally, not published — the edge is JavaScript only (`web/edge` → `app.js` with goesm + `edge.js`, never `edge.wasm`); Web Workers live in `web/webworkers/<name>/` (renamed from `web/workers/`) or a library's `webworker/`, each declaring its compiler; see **wasm**.
+
 Execution agents do not read skills. Every repo has `AGENTS.md` at its root (next to `go.mod`); every `docs/PLAN.md` links it and never restates it (**plan-authoring**).
 
 - Missing, or base block differs from the one below → write/refresh it **before** `codejob dispatch` (dispatch publishes the working tree).

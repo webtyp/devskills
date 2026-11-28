@@ -5,6 +5,8 @@ description: Variant of the webtyp app layout for plain REST and Cloudflare Work
 
 # REST and edge variant
 
+STATUS (remove this line when WASM_LIBRARIES_MASTER_PLAN closes): decided and implemented locally, not published — the edge is JavaScript only (`web/edge` → `app.js` with goesm + `edge.js`, never `edge.wasm`); Web Workers live in `web/webworkers/<name>/` (renamed from `web/workers/`) or a library's `webworker/`, each declaring its compiler; see **wasm**.
+
 Canonical transport is rpc (`rpc.Mount(r, prefix, modules...)` server-side, `rpc.NewCaller(origin)` client-side); MCP is the agents' surface only, closed by default (`config/mcp.go`). HTTP stays for uploads, static SSR and auth. Everything in **project-layout** still applies, tags included.
 
 ## Plain REST
