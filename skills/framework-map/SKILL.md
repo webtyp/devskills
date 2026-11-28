@@ -19,7 +19,7 @@ flowchart TD
     subgraph AppRepo[app repo]
         config[config/: App, Backend, Server, screens] ~~~ modules[domain modules: definition.go, rules, ui/]
     end
-    subgraph Browser[browser: web/browser, ESM via goesm or WASM]
+    subgraph Browser[browser: web/browser, ESM via goesm]
         run[appkit/browser.Run] --> layout[layout: chassis, view.Session] --> screens[view, form, components, dom]
         screens --> caller[router.Caller: rpc over fetch, json]
         caller -.offline.-> local[dbsync: same modules over orm and indexdb]
@@ -38,7 +38,7 @@ flowchart TD
     Build --> Browser
     Build --> Server
 ```
-By default (`sitec v0.2.105`), `web/browser` compiles via `goesm` to a single SRI-verified ES Module (`script.js`, 0 KB WASM) while TinyGo WASM stays for lazy compute Workers (`/pdf.wasm`). The app declares (`config/`, modules); the build tools turn that into code; at run time the same `crud` operation
+`web/browser` and `web/edge` compile with `goesm` to ES Modules (no WebAssembly); WebAssembly is only for Web Workers, declared by the app (`web/webworkers/`) or by a library (`webworker/`, e.g. `/pdf.wasm`) — **wasm**. The app declares (`config/`, modules); the build tools turn that into code; at run time the same `crud` operation
 travels from a screen through `rpc` to `crud` and `orm`. Libraries are isomorphic: the browser runs `orm` too, over
 `indexdb` (**isomorphic-libraries**). `codec` (`json`) and `base` (`fmt`, `time`…) sit under every box; side components (files, documents, AI…)
 are imported where needed; build, dev and deploy never enter the app, except `devtools` (development screens).

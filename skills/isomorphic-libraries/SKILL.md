@@ -12,7 +12,7 @@ Tags and layout: **project-layout**. Tests: **testing**. Contracts and lego piec
 - **Isomorphic by default.** `model`, `storage`, `orm`, `crud`, `router`, `events`, `rbac`, `rpc`, `mcp`… run in the browser (over `indexdb`) **and** on the server (over `sqlite`/`postgres`), so an app is full stack with one declaration. Never conclude "this is server code" because a package imports `storage`, `orm`, `crud` or `router`: the browser uses them too. When unsure, read the library's `AGENTS.md`; do not guess from the import list.
 - **Platform split only when the API does not exist there** (`wasm`/`!wasm`) or the file belongs to another binary (`browser`/`!browser`). Everything else is untagged and imports only isomorphic packages.
 
-- **Go → ESM in browser (`goesm` default):** `goesm` compiles the same Go UI packages (`dom`, `form`, `components`, `layout`, `view`, `input`, module `ui/`) directly to ES Modules running on the browser GC/JIT (0 KB `browser.wasm`); TinyGo WASM stays for lazy compute Workers (`/pdf.wasm`).
+- **Go → ESM in browser (`goesm`, the only path):** `goesm` compiles the same Go UI packages (`dom`, `form`, `components`, `layout`, `view`, `input`, module `ui/`) directly to ES Modules running on the browser GC/JIT (0 KB `browser.wasm`); TinyGo WASM stays for lazy compute Workers (`/pdf.wasm`).
 
 ## What stays out of a library
 

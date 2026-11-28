@@ -4,9 +4,6 @@ description: The one directory distribution every webtyp application uses — co
 ---
 
 # Project layout
-
-STATUS (remove this line when WASM_LIBRARIES_MASTER_PLAN closes): decided and implemented locally, not published — the edge is JavaScript only (`web/edge` → `app.js` with goesm + `edge.js`, never `edge.wasm`); Web Workers live in `web/webworkers/<name>/` (renamed from `web/workers/`) or a library's `webworker/`, each declaring its compiler; see **wasm**.
-
 A new directory or file convention is public API: **api-design** first.
 Module files: **app-modules**. Generated server main: **app-server-main**. REST / Cloudflare variant: **app-rest-edge**.
 
@@ -30,7 +27,7 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 ├── migrate/main.go            // GENERATED: migrate.App(services.Server.Database, log.Println, services.Schema) (runs with go run ./migrate)
 ├── tests/                     // EVERY test of the repo
 ├── web/                       // the only output folder: no .build/, no edge/ at the root
-│   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm default; WEBTYP_FRONTEND=wasm opt-out)
+│   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm)
 │   ├── workers/<name>/main.go // optional lazy TinyGo WASM compute Worker → /<name>.wasm + /<name>.worker.js (e.g. pdf.wasm)
 │   ├── server/main.go         // GENERATED (skill app-server-main): backend.Build + httpd.New + built.Mount → web/server/server
 │   ├── edge/main.go           // optional Worker → web/edge/app.js (goesm) + web/edge/edge.js

@@ -4,9 +4,6 @@ description: The AGENTS.md every repo carries at its root for execution agents �
 ---
 
 # AGENTS.md — the executor's rules, once per repo
-
-STATUS (remove this line when WASM_LIBRARIES_MASTER_PLAN closes): decided and implemented locally, not published — the edge is JavaScript only (`web/edge` → `app.js` with goesm + `edge.js`, never `edge.wasm`); Web Workers live in `web/webworkers/<name>/` (renamed from `web/workers/`) or a library's `webworker/`, each declaring its compiler; see **wasm**.
-
 Execution agents do not read skills. Every repo has `AGENTS.md` at its root (next to `go.mod`); every `docs/PLAN.md` links it and never restates it (**plan-authoring**).
 
 - Missing, or base block differs from the one below → write/refresh it **before** `codejob dispatch` (dispatch publishes the working tree).
@@ -29,7 +26,7 @@ Execution agents do not read skills. Every repo has `AGENTS.md` at its root (nex
 - `cmd/*/main.go`: parse flags, inject, print/exit only. stdout = data, stderr = logs, exit codes are the contract.
 - WASM code: `webtyp/fmt`, `webtyp/time`, `webtyp/json` instead of stdlib (imported without alias as `fmt`, `time`, `json` — never `tinytime`); no `map`; `dom.Element` embedded by value.
 - `css.go`, `svg.go`, `js.go`, `html.go` carry `//go:build !wasm`; no `ssr.go`, no `front.go`.
-- Build tags: `wasm`/`!wasm` only when the API does not exist on that platform; `browser`/`!browser` when an app's file belongs to another binary; a library carries no destination tag (the linker drops what a binary never calls). One main per folder, no destination tag: `web/browser/main.go` → `web/public/browser.wasm`, `web/server/main.go` → `web/server/server`, `web/edge/main.go` → `web/edge/edge.wasm`.
+- Build tags: `wasm`/`!wasm` only when the API does not exist on that platform; `browser`/`!browser` when an app's file belongs to another binary; a library carries no destination tag (the linker drops what a binary never calls). One main per folder, no destination tag: `web/browser/main.go` → `web/public/script.js` (goesm), `web/server/main.go` → `web/server/server`, `web/edge/main.go` → `web/edge/app.js` + `edge.js` (goesm); WebAssembly only in Web Workers (`web/webworkers/<name>/main.go`, a library's `webworker/main.go`), each declaring `//go:build wasm && tinygo` or `wasm && !tinygo`.
 - Code and keys in English; UI text is `lang.Text`, translations live in `lang.json`. Comments and docs: English in `webtyp/*`; in `veltylabs/*` **every README, `docs/*` file, diagram and code comment is in Spanish**, written for a reader with little technical background, and each exported symbol's comment shows a short usage example.
 - A translation key is reused, never duplicated as a near-identical phrase (`"not a valid integer"` + `"not a valid decimal number"` repeats `"not a valid"` three ways instead of composing it once) — every library ships to WASM/TinyGo, so each unreused phrase is dictionary rows AND binary bytes, in every consumer, forever. A token that doesn't need translating (a kind/type name like `int`) is passed as data (a variable), never as a string literal — a literal becomes a dictionary key whether or not it needed one.
 - Tests cover behaviour and domain rules, never the look (CSS, colours, markup order, class strings). In `tests/` (external package), real stack with fakes only at the edge; run `gotest`.
