@@ -53,7 +53,7 @@ Long chats grow until the agent loses focus; the owner prefers to **start a new 
 ```
 
 - **Questions first**, because they are what the user reads. No questions → write «Ninguna.»
-- Each question: ≥2 options, one recommendation with evidence (`file:line`, prior art), at most ~6 lines plus code; include **«¿Cuál evita el acoplamiento y es más mantenible?»** (**api-design** gate 4) ONLY when options cross library/contract boundaries (never repeat it mechanically on UX, copy or single-file questions). Written in plain words for a junior (**dev-protocols** «Plain words»): first what the user sees break, then the cause, never a label they must decode. Never ask what the code answers.
+- Each question: ≥2 options, one recommendation with evidence (`file:line`, prior art), at most ~6 lines plus code; ONLY when options cross library/contract boundaries, evaluate the three concrete axes of **api-design** gate 4 (**Acoplamiento · DRY · Cero deuda** — never the vague word «mantenible» and never mechanically on UX, copy or single-file questions). Written in plain words for a junior (**dev-protocols** «Plain words»): first what the user sees break, then the cause, never a label they must decode. Never ask what the code answers.
 - **A design question always carries code**: one fenced block with what the consumer writes today and under each option (real call sites from the repo, `// A` / `// B` comments), plus what the user sees change. Signatures or prose alone are not an example — the user cannot approve what they cannot picture.
 - **The example code obeys api-design's naming too** (owner rule, 2026-11-15): every proposed name passes the novice-name test before it is shown, with what the user sees for each value; no lone abstract word (`Scope`, `FindExact`), no hand-written ids or strings (`"staff1"`, `"user_id"`) — typed constants or ids the framework mints. The owner rejected two questions whose idea was right and whose names said nothing.
 - **A design that touches a screen carries screenshots**: today's screen and the proposal (the reference HTML in `docs/ui-reference`, or a mockup), saved as PNG under the repo being changed (`docs/img/<topic>-<n>.png` of the app or of the module) and linked from the question or decision in the master (`![today](…)`). The user approves what they see, not a description. A design is not presented, and its plan not dispatched, without them.
@@ -92,7 +92,7 @@ the rows.
 ## Rules
 
 - Write edits to a master plan (and any `docs/PLAN.md`) directly to disk via shell (**dev-protocols**), never through IDE buffer tools that leave unsaved tabs in VS Code; when moving a staged plan into `<repo>/docs/PLAN.md`, `mv` it so the staging copy is deleted.
-- File: `webtyp/docs/<TOPIC>_MASTER_PLAN.md` — descriptive name, never a bare `MASTER_PLAN.md`.
+- File: `webtyp/docs/<TOPIC>_MASTER_PLAN.md` for framework waves (descriptive name, never a bare `MASTER_PLAN.md`). **Client/private app waves NEVER go in `webtyp/docs/`** (public repo): they live in the private app repo (`<private-app>/docs/<TOPIC>_MASTER_PLAN.md`), and no client names, phones, addresses, domains or private data ever enter `webtyp/*` (**secrets**, **documentation**).
 - Indexed as a row in `webtyp/docs/MASTER_PLANS.md`; read the index before starting a wave (it may exist or be blocked).
 - Every phase that **creates** a library or module says, in one line, what the **ecosystem search** found (**api-design** → «Step 0»): reuse, extend, or new.
 - **The proposal lives only in the master.** Every option, code example or correction of a proposal is written in the master first; the chat only points to it (`P40 updated in <file>`) and may refine it in conversation, then the master is updated again. The owner approves the master, never the chat: the same proposal in two places costs reading both and they drift.
@@ -112,12 +112,23 @@ Corrections of another domain pile up in a chat while a wave runs (a publish gat
 2. Check the wave's master against «Always resumable in a new chat» (above); it must already pass.
 3. Say it plainly: «this chat drifted; open a new one and start from `<master>`», and name the other master that holds what moved. Never keep working the wave in the contaminated chat.
 
-## «Consolida el master»
+## «Consolida el master» (y poda al retomar)
+
+Run when the user says «consolida el master» **and before adding new work when resuming a master with implemented phases**:
 
 1. Read the whole file, including images the user added.
-2. One option left or "respuesta: X" → chosen. Free text → the user's intent, made precise. "No entiendo" / "explícame" → the question stays open, **rewritten simpler** (an example instead of jargon). "Ya contesté" → derive the answer from the other answers and say so in the decision.
-3. Closed `P` → a row in «Decisiones por implementar» (`D<n> (P<n>)`); remove the question and the raw answer.
-4. Re-read the code the decisions touch: an obvious implication goes inside the decision; a real trade-off becomes a new `P`.
-5. Propagate to «Fases», the status line and the `MASTER_PLANS.md` row.
-6. Move out everything finished, verified or historical (see «What never goes in a master»), then `wc -l` ≤ 200.
-7. **Correct the skills the same turn** — they are the framework's only source of truth: every closed decision or published phase that changes how something is written updates its owning skill (**devskills**); what is decided but not shipped carries a `STATUS (remove this line when <TOPIC>_MASTER_PLAN closes): …` line. Report each skill touched.
+2. Resolve answers: one option left or `respuesta: X` → chosen; free text → precise intent; «no entiendo» → rewrite simpler; «ya contesté» → derive from prior answers. Closed `P` → `D<n> (P<n>)` in «Decisiones por implementar»; delete the question.
+3. Re-read the code touched: obvious implication inside `D<n>`; real trade-off → new `P`.
+4. **Update permanent docs for every implemented decision (`🟢 local` or published)** — rewrite in place what changed, never append a `D1..Dn` log — using this single routing rule:
+   - Domain rules, model/fields, screen behavior or inter-module contracts → **`<repo>/docs/ARCHITECTURE.md`** (default target).
+   - Tables, repo dependencies or diagrammed flows → **`<repo>/docs/diagrams/*.md`**.
+   - Public integration (`Deps`, `Screens`, quick start) or `docs/` index → **`<repo>/README.md`** (≤ 150 lines).
+   - Cross-cutting framework or UI rule → owning skill in `webtyp/devskills/skills/<domain>/SKILL.md` (+ `devskills -f`; report each skill touched; unshipped rules carry `STATUS (remove this line when <TOPIC>_MASTER_PLAN closes): …`).
+5. **Shrink the master**: remove implemented `D<n>`, delete obsolete screenshots/HTML references superseded by the live app, collapse local finished phases into one compact «Hecho en local (pendiente de publicar)» summary (repos, active `replace`, how to verify), propagate to status line and `MASTER_PLANS.md`, and verify `wc -l` ≤ 200.
+
+## «Cierra el master»
+
+1. Verify nothing is pending (`Preguntas abiertas` empty, all phases published, no local `replace` left in consumers' `go.mod`). If only minor single-repo tweaks remain, either close or keep the master pruned to those items only.
+2. Confirm every implemented decision is reflected in its repo's `docs/ARCHITECTURE.md` / `README.md` / diagrams and owning skills (step 4 above).
+3. Remove every `STATUS (remove this line when <TOPIC>_MASTER_PLAN closes): …` line from skills and re-sync (`devskills -f`).
+4. Delete obsolete temporary design screenshots/files no longer used by permanent docs, delete `webtyp/docs/<TOPIC>_MASTER_PLAN.md`, and remove/archive its row in `webtyp/docs/MASTER_PLANS.md`.

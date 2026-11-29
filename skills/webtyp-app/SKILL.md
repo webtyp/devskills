@@ -18,6 +18,13 @@ When a change is done, read `app_get_logs` (build and server lines) and the brow
 `browser_get_errors` through the webtyp MCP, and open the screen the change touches. A change is not finished while a
 build fails, a panic shows or the screen was not looked at; a daemon that did not rebuild is `restart_development`.
 
+## Design & UI discussions — verify against the live project via MCP (owner rule, 2026-11-29)
+
+When discussing UI/design tweaks or receiving screenshots from the user, a project is already running in `webtyp`.
+Never guess layout, DOM structure or CSS context: inspect the live running project through the `webtyp` MCP
+(`list_development`, `browser_inspect_element`, `browser_get_styles`, `browser_screenshot`) before proposing or
+writing a plan, so every proposal and plan rests on exact live elements.
+
 ## IDE config — written automatically at startup (`app.ConfigureIDEs`)
 
 | IDE | File |

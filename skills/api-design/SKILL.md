@@ -93,7 +93,7 @@ is unreviewed.
 
 ### 4. Where does it belong
 
-- **When options touch more than one library or contract, answer «which option avoids coupling and keeps the framework maintainable?»** (owner rule, 2026-11-16; refined 2026-11-17: use judgment, never repeat mechanically on single-piece or UX questions): what each piece would have to know about another, and what a change in one forces on the others. The option that couples a lower piece to a higher one (e.g. `model` copying the shape of `orm`) loses.
+- **When options touch more than one library or contract, evaluate three concrete axes (never the vague word «maintainable»; owner rule, 2026-11-29; use judgment, never repeat mechanically on copy or single-piece UX):** (1) **Coupling** — which option avoids one piece knowing or importing details of another (a lower piece copying a higher one loses); (2) **DRY** — which declares the rule once instead of repeating code, flags or setup in each consumer; (3) **Zero debt** — which fixes the root cause without patches, fallbacks, two parallel paths or a broken default, and lets a future implementation change touch only 1 repo.
 - **One concern per library (S).** A second concern moves to the repository that already owns it (search first), else a new repo — never another file or a subpackage of the same repo: a subpackage keeps the concern, and its dependencies, in the same repository. The
   unit is the **repository**: one that exposes a contract *and* ships an implementation has two
   responsibilities — a dependency most consumers never instantiate is the symptom, in the `go.mod`.

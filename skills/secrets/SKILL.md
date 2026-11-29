@@ -22,6 +22,7 @@ A secret is any value that grants access: API tokens, private keys, client secre
 - **The project declares which secrets it needs** (`config/deploy.go`); the framework creates, asks for and delivers them. A library never hardcodes a list of secret names.
 - **An agent never asks for, reads back or prints a secret value.** It names the key, says what it is, where it comes from and what breaks without it (skill **documentation**), guides the person step by step through any manual provider screen, and points them to the wizard to type the value.
 - **Offboarding rotates nothing**: remove the person from the Cloudflare account and the GitHub organization; per-project tokens belong to the account.
+- **Private client data (phones, addresses, real domains, clinical/business details) never enters public repos (`webtyp/*`)**: master plans, docs, screenshots or fixtures containing client data live exclusively in that client's private repo; in `webtyp/*` use RFC 2606 (`example.com`, `acme`) and synthetic fixtures (**documentation**).
 - A secret found in `.env`, git history or a doc is a finding: report it, rotate it.
 - Tests generate their own throwaway keys (`asym.GenerateKeyPair()`, random bytes); never a real secret.
 
