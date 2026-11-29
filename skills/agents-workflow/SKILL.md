@@ -73,6 +73,8 @@ When the user decides a plan runs locally instead of via `codejob`:
 4. Other docs may point to it only as "the most recent locally executed plan", never to its sections.
 5. **Code is written in the target repo, never outside it.** No prototype in a scratch dir, no copy of a module "to try the design first": create the repo first (`gonew`) and write there. Code that already works is the implementation — copy it in, do not turn it into a plan.
 
+**An architecture change not proven yet runs on a branch** (owner rule, 2026-11-29): every affected repo gets the same new branch (`git switch -c <topic>`, e.g. `fieldcodec`), the consumers point at the local copies with `replace`, the installed `webtyp` is rebuilt with `goinstall`, and the whole wave is proven in the live app (`mjosefa-cms` running in `webtyp/app`, live reload) before anything is published. Nothing is committed to `main` or published from the branch until the owner sees it working; the master lists the branch and every repo on it.
+
 Rationale that must outlive a plan goes to permanent docs before dispatch: **documentation** → «Ephemeral vs Permanent».
 
 ## Agent asking questions — the plan is ambiguous: fix the plan, never ping-pong
