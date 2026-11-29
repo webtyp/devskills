@@ -12,7 +12,7 @@ flowchart TD
     appkit[appkit: builds each chosen auth.Mode with Ports; names none] --> authority
     appkit --> access
     appkitui[appkit/browser: fills view.Session] --> authority
-    appkitui -.view.EntryScreen of each mode.-> trusted
+    appkitui -.Browser.SignIn: the screens the app lists.-> entry[auth/<mode>/entry: Screen, browser only]
     layout[layout: draws view.Session] --> view[view: User, Entries, SignOut]
     access[access: roles and who holds them] --> rbac[rbac: may this user do this]
     access --> authority
@@ -37,7 +37,7 @@ flowchart TD
 | `auth` | the contracts: `Mode` (a sign-in mode as the app chooses it), `Ports` (what every mode receives), `ModeWithTables`, `Authenticator`, `SessionStrategy`, the identity and session ports |
 | `auth/authority` | what every mode shares: users, identities, sessions, the crud read `me` (and `ReadMe` for the browser), sign-out; knows no mode |
 | `auth/session/cookie` | the session cookie strategy |
-| `auth/trusted_ip`, `auth/passkey`, `auth/email_password`, `auth/oauth2`, `auth/cfaccess`, `auth/clientassertion`, `auth/local` | one sign-in mode each: its routes, its data and its browser screen (`view.EntryScreen`) |
+| `auth/trusted_ip`, `auth/passkey`, `auth/email_password`, `auth/oauth2`, `auth/cfaccess`, `auth/clientassertion`, `auth/local` | one sign-in mode each: its routes and its data. Its browser screen lives in `auth/<mode>/entry` (`entry.Screen`, a `view.EntryScreen` func), never in the mode's package, so the server and the edge cannot reach the UI; the app lists the screens in `config/screens/browser.go`: `browser.Browser{…, SignIn: []view.EntryScreen{trustedipentry.Screen}}` (a file importing `passkey/entry` is `//go:build wasm`: WebAuthn exists only in a browser) |
 | `webauthn`, `jwt` | passkey ceremonies; token signing — used by modes, not by apps |
 | `rbac` | whether a user may do an action on a resource; roles, grants, the implicit `RoleAuthenticated` |
 | `access` | administration of roles and who holds them, with its screens (`access/ui`) |
