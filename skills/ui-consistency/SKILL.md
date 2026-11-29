@@ -7,7 +7,6 @@ description: The visual rules every module screen obeys — form field layout (l
 
 Background, prior art and rejected alternatives: `webtyp/docs/UI_CONSISTENCY_DESIGN.md`.
 
-STATUS (remove this line when UI_CONSISTENCY_MASTER_PLAN closes): not every rule has shipped yet; what is still rolling out is in `webtyp/docs/UI_CONSISTENCY_MASTER_PLAN.md`.
 
 ## Who draws what
 

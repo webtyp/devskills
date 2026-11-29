@@ -57,7 +57,6 @@ Then fill the empty values and run `gotest`.
 5. `input.SetPlaceholder("…")`, `input.SetTitle("…")`
 6. `model.Field` `Help`
 7. Composite literals assigning a `lang.Text` field — a literal or a named string constant (`Help: descMap`), including fields of a **dependency's** type (`view.Screen{Help: …}`): a library run alone still learns its dependencies' types
-  STATUS (remove this line when ROOM_MAP_MASTER_PLAN closes): constants and dependency types in rule 7 are local in `lang`, unpublished; the installed `langc` was built from it.
 8. Literals returned by a function whose sole return type is `lang.Text`
 
 `webtyp.com/lang` must never import `langc` (it compiles to WASM).
