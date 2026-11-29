@@ -24,6 +24,7 @@ A secret is any value that grants access: API tokens, private keys, client secre
 - **Offboarding rotates nothing**: remove the person from the Cloudflare account and the GitHub organization; per-project tokens belong to the account.
 - **Private client data (phones, addresses, real domains, clinical/business details) never enters public repos (`webtyp/*`)**: master plans, docs, screenshots or fixtures containing client data live exclusively in that client's private repo; in `webtyp/*` use RFC 2606 (`example.com`, `acme`) and synthetic fixtures (**documentation**).
 - A secret found in `.env`, git history or a doc is a finding: report it, rotate it.
+- **A secret never reaches the browser.** The release build (`sitec`) searches every `.js` it emits for the value of each secret `config/deploy.go` declares (the environment variable named as the `Key`, else the project keyring) and fails naming the `Key`. It cannot see production values (the destination is write-only), so code still never holds one: the server reads it at run time.
 - Tests generate their own throwaway keys (`asym.GenerateKeyPair()`, random bytes); never a real secret.
 
 Flow: `webtyp/docs/diagrams/DEPLOY_SECRETS_FLOW.md`. Tooling status: `webtyp/docs/DEPLOY_WIZARD_MASTER_PLAN.md` — until it ships, `.env` may still hold the `KEY=keyring://` marker read by the app's SECRETS tab.
