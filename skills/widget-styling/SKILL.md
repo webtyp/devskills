@@ -86,7 +86,7 @@ Use `SkipOffscreen()` (`content-visibility: auto` + `contain-intrinsic-block-siz
 STATUS (remove this line when RENDER_RESOURCES_MASTER_PLAN closes): `SkipOffscreen` is local, not published.
 A horizontal strip that shows N whole children and slides to the next (two floor plans side by side, one on a phone)
 is `ScrollRow(gap)` + `PagesInView(n)`, with `On(css.Mobile, …, PagesInView(1))`; never a hand-written width.
-STATUS (remove this line when ROOM_MAP_MASTER_PLAN closes): `PagesInView` is local, not published.
+To visually push back a reference layer or unselected siblings, bind `widget.Receded` and declare `When(widget.Receded, part, style.Recede(style.Dim))` (or `style.DimBlur`), adding `style.PassThrough()` when pointer events should reach the layer underneath.
 
 A recipe that already derives a treatment does not want a second one:
 `Button` derives hover, focus and press from its own family, so adding a

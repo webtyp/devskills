@@ -6,7 +6,7 @@ description: Installing the webtyp binary from GitHub Releases for Linux, macOS,
 # webtyp-install — install the webtyp binary
 
 ## Prerequisites
-- **Required:** `go` and `git` on `PATH` (no Node, no npm).
+- **Required:** `go` (1.27.4 or later; install with [`webtyp/goinstall`](https://github.com/webtyp/goinstall): `sudo bash scripts/install.sh 1.27.4`) and `git` on `PATH` (no Node, no npm, no `goesm` binary: it is linked into `webtyp`).
 - **Optional:** `tinygo` — only required by modules that compile lazy WebAssembly Web Workers (e.g. `webtyp/pdf`); installed automatically into `~/.webtyp/tinygo/` via [`webtyp/tinygo`](https://github.com/webtyp/tinygo) (no manual setup needed).
 
 ## Download for the current OS / arch

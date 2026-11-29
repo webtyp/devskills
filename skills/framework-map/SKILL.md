@@ -38,7 +38,7 @@ flowchart TD
     Build --> Browser
     Build --> Server
 ```
-`web/browser` and `web/edge` compile with `goesm` to ES Modules (no WebAssembly); WebAssembly is only for Web Workers, declared by the app (`web/webworkers/`) or by a library (`webworker/`, e.g. `/pdf.wasm`) — **wasm**. The app declares (`config/`, modules); the build tools turn that into code; at run time the same `crud` operation
+`web/browser` and `web/edge` compile with `goesm` to ES Modules (no WebAssembly) through `sitec.BuildESModule`: goesm is a library linked into `webtyp` (nothing to install), the module is minified with `webtyp.com/minify` and opens with goesm's and Go's BSD notice (`/*! */`); WebAssembly is only for Web Workers, declared by the app (`web/webworkers/`) or by a library (`webworker/`, e.g. `/pdf.wasm`) — **wasm**. The app declares (`config/`, modules); the build tools turn that into code; at run time the same `crud` operation
 travels from a screen through `rpc` to `crud` and `orm`. Libraries are isomorphic: the browser runs `orm` too, over
 `indexdb` (**isomorphic-libraries**). `codec` (`json`) and `base` (`fmt`, `time`…) sit under every box; side components (files, documents, AI…)
 are imported where needed; build, dev and deploy never enter the app, except `devtools` (development screens).
