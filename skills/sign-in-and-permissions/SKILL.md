@@ -38,6 +38,7 @@ flowchart TD
 | `auth/authority` | what every mode shares: users, identities, sessions, the crud read `me` (and `ReadMe` for the browser), sign-out; knows no mode |
 | `auth/session/cookie` | the session cookie strategy |
 | `auth/trusted_ip`, `auth/passkey`, `auth/email_password`, `auth/oauth2`, `auth/cfaccess`, `auth/clientassertion`, `auth/local` | one sign-in mode each: its routes and its data. Its browser screen lives in `auth/<mode>/entry` (`entry.Screen`, a `view.EntryScreen` func), never in the mode's package, so the server and the edge cannot reach the UI; the app lists the screens in `config/screens/browser.go`: `browser.Browser{…, SignIn: []view.EntryScreen{trustedipentry.Screen}}` (a file importing `passkey/entry` is `//go:build wasm`: WebAuthn exists only in a browser) |
+| `auth/oauth2` (rules) | only people the app already has sign in; `oauth2.WithSignUp()` lets a new provider account create its user (an identity provider such as `iam`). Every flow uses PKCE S256: a provider implements `AuthCodeURL(state, challenge)` and `ExchangeCode(code, verifier)`. A verified e-mail links to the existing user; an unverified one never does |
 | `webauthn`, `jwt` | passkey ceremonies; token signing — used by modes, not by apps |
 | `rbac` | whether a user may do an action on a resource; roles, grants, the implicit `RoleAuthenticated` |
 | `access` | administration of roles and who holds them, with its screens (`access/ui`) |
