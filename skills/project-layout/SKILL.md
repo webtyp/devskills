@@ -30,7 +30,7 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 │   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm)
 │   ├── workers/<name>/main.go // optional lazy TinyGo WASM compute Worker → /<name>.wasm + /<name>.worker.js (e.g. pdf.wasm)
 │   ├── server/main.go         // GENERATED (skill app-server-main): backend.Build + httpd.New + built.Mount → web/server/server
-│   ├── edge/main.go           // optional Worker → web/edge/app.js (goesm) + web/edge/edge.js
+│   ├── edge/main.go           // optional Worker → web/edge/app.js (goesm) + web/edge/edge.js; goflare looks ONLY here (an edge/main.go at the root is never built: iam deployed nothing for days, 2026-11-30)
 │   └── public/                // the only thing served, to anyone: never a binary
 ```
 
