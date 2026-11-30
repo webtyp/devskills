@@ -94,6 +94,10 @@ To test how the app behaves for different users, list their credentials; each on
 
 ---
 
+## Only this machine
+
+Autologin answers only requests whose socket is `127.0.0.1`/`::1` (`authority/devlogin.go` `fromLoopback`; no header counts), and the development server listens on `127.0.0.1` (`server/httpd` `listen_dev.go`). To try the app from a phone, start the server with `WEBTYP_DEV_NETWORK=1`: it listens on the network, and the phone sees the normal login — never an automatic session with a second factor.
+
 ## Production Safety
 
 `DEV_AUTOLOGIN` is strictly guarded by Go build tags:

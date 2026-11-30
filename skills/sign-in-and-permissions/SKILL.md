@@ -54,6 +54,8 @@ flowchart TD
 - **Who the caller is reaches the layout through `view.Session`** (user and `SignOut`); the layout never names a route,
   an operation or `auth`. Flow: `auth/docs/diagrams/SIGN_IN.md`.
 - «Anyone signed in may…» is a grant to `rbac.RoleAuthenticated` declared by the module that owns the resource.
+- **The client's address is `auth.ClientIP(ctx, proxies)`, never a header read by hand.** Behind a reverse proxy the app lists it in `auth.Config.Proxies` (`auth.TrustedProxies{CIDRs, Header}`); the zero value trusts no header. On Cloudflare Workers nothing is listed: the edge fills `RemoteAddr` from `CF-Connecting-IP`.
+- **Only `authority` decides whether a user may get a session**: `CreateSession` refuses a user who is not `auth.StatusActive` (`auth.ErrSuspended`); a mode never checks `Status` itself and answers a failed issue with `auth.WriteIssueError`. Taking someone's access away is `SuspendUser` (it also ends their sessions); a module reaches it through its own port (`staff_manager`: `SignInAccounts.SuspendSignIn`, wired by `appkit`).
 
 - **A person a module adds gets their own sign-in account from the app's mode, never from the creator.** The module declares `SignInAccounts{GiveSignIn(credential, name) (userID, error)}` in its `interfaces.go`; the app passes `backend.Deps.SignInAccounts`, which reaches the first mode whose authenticator implements `auth.GivesSignIn` (`trusted_ip` does, by RUT). Never copy `CurrentUser.UserID` into the new person's `UserId`.
   STATUS (remove this line when TEST_DOMAIN_MASTER_PLAN closes): `GivesSignIn`/`SignInAccounts` are local, unpublished (D13); staff_manager is the first user.
