@@ -35,6 +35,13 @@ writing a plan, so every proposal and plan rests on exact live elements.
 
 Auth: always on. The daemon creates its token once in `~/.config/webtyp/api_key` (0600) and writes it into each IDE entry; the TUI reads the file. Every route but `/version` needs `Authorization: Bearer <token>` (401); a POST must be `application/json` (415); an `Origin` from a web site or `null` → 403; bodies over 1 MiB → 413 (`app/daemon_gate.go`). An IDE session opened before the daemon wrote the header must be restarted.
 
+## The two doors of a self-hosted server
+
+`Port` (the local door) treats every caller as the local network: the first administrator's setup and `trusted_ip`
+devices trust it. The Internet arrives only through `INTERNET_PORT` (the tunnel), where every protected route needs
+the second factor. Never forward Internet traffic to `Port`; `server/httpd` warns at start when `Port` listens on a
+public address.
+
 ## Endpoints
 
 | Route | Auth | Purpose |
