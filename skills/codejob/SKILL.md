@@ -74,6 +74,8 @@ A long `codejob close`/`gopush` (its cascade) runs as the harness's background t
 
 **Never publish with git**: no `git commit`, `git push`, `git tag` or `gh pr merge` by hand. `gopush` publishes; `codejob close` commits uncommitted review corrections, merges and publishes. Reading with git (`git show`, `git diff`) is fine.
 
+**Publish the whole tree, never split it** (owner, 2026-11-30): uncommitted work in the repo that is not yours (another agent, another wave) is published with yours. Never `git stash`, move or leave aside part of the tree to publish only your change: set-aside work gets lost. Name both in the commit message.
+
 ## Concurrency
 
 - ≤ 15 plans `running` at once; one plan per repo (park the next as `docs/PLAN_<TOPIC>.md`).
