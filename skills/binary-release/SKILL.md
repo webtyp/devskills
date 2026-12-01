@@ -11,7 +11,8 @@ Declared once; every piece reads it, none repeats it.
 |---|---|
 | Workflow file, platforms, asset names, checksums and bundle names | `update`: `ReleaseWorkflowFile`, `ReleaseTargets`, `AssetName(cmd, t)`, `ChecksumsAsset`, `ChecksumsBundleAsset` |
 | Who may sign, as data and as a shell command | `update.ReleaseOf("<owner/repo>")`, `.Identity(tag)`, `.CosignVerify(cosign, bundle, data, tag)`; `update.CosignInstallerAction` |
-| The release workflow | `gorelease.BinaryRelease{Commands, PublishTo, PrivateModules, MovesActionTag}.Workflow()` |
+| The release workflow | `gorelease.BinaryRelease{Commands, PublishTo, PrivateModules, MovesActionTag, Image}.Workflow()` |
+| A container image in the release | `Image`: the Dockerfile copies `dist/<cmd>-linux-amd64`; `image.txt` (`update.ImageAsset`) names it pinned by digest inside the signed checksums; consumers read it with `update.PinnedImage` and never pull a moving tag (`selfupdate.ResolveSupervisorImage`) |
 | Verifying in Go | `keyless.Verify(sums, bundle, update.ReleaseOf(repo), tag)` (`webtyp.com/update/keyless`) |
 | Where webtyp itself is published and who signs it | `installer.WebtypTool` (the self-update reads it too) |
 
