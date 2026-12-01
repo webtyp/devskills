@@ -18,6 +18,9 @@ Base URL: `https://github.com/webtyp/app/releases/latest/download`
 | macOS amd64 / arm64 | `webtyp-darwin-amd64` · `webtyp-darwin-arm64` |
 | Windows amd64 | `webtyp-windows-amd64.exe` |
 | Checksums | `checksums.txt` |
+| Signature of the checksums | `checksums.txt.sigstore.json` |
+
+**Trust:** the release workflow of `webtyp/core` (`release.yml`) signs `checksums.txt` keyless with Sigstore for its tag; `webtyp update` and `webtyp-installer` refuse a release without that signature (`webtyp.com/update/keyless`). Releases of `webtyp/app` are immutable: nothing changes after publication. A manual download checks the signature with `cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity https://github.com/webtyp/core/.github/workflows/release.yml@refs/tags/<tag> --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt`, then the hash against `checksums.txt`.
 
 ### Linux / macOS
 ```bash
