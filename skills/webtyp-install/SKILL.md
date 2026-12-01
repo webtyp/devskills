@@ -20,7 +20,7 @@ Base URL: `https://github.com/webtyp/app/releases/latest/download`
 | Checksums | `checksums.txt` |
 | Signature of the checksums | `checksums.txt.sigstore.json` |
 
-**Trust:** the release workflow of `webtyp/core` (`release.yml`) signs `checksums.txt` keyless with Sigstore for its tag; `webtyp update` and `webtyp-installer` refuse a release without that signature (`webtyp.com/update/keyless`). Releases of `webtyp/app` are immutable: nothing changes after publication. A manual download checks the signature with `cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity https://github.com/webtyp/core/.github/workflows/release.yml@refs/tags/<tag> --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt`, then the hash against `checksums.txt`.
+**Trust:** releases follow **binary-release** (signed keyless by `webtyp/core`'s release workflow for each tag, immutable); `webtyp update` and `webtyp-installer` refuse a release without that signature, and `install.sh`/`install.ps1` verify the installer the same way. A manual download checks the signature with `cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity https://github.com/webtyp/core/.github/workflows/release.yml@refs/tags/<tag> --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt`, then the hash against `checksums.txt`.
 
 ### Linux / macOS
 ```bash

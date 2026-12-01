@@ -97,6 +97,9 @@ If the rule you need has no recipe, **stop**. That is a defect in
 `webtyp/widget/style`, and it gets its own `docs/PLAN.md` in that repository.
 It is never hand-composed at the call site. Fix at the root, never at the leaf
 (skill **api-design**).
+**Transitions are single-source (DRY):** no component or layout may invent its
+own transition speed, delay, or easing — every animated effect comes from one
+shared signature/recipe in `widget/style` backed by `webtyp/css` tokens.
 
 ## Never hardcode a value
 
