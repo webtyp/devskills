@@ -52,6 +52,7 @@ The shared mechanism (module description, "?" button, welcome card, empty state 
 
 ## Messages and the phone strip
 
+- **Module alerts use one contract (owner rule, 2026-12-01):** every module with pending issues exposes `Badge() *countbadge.CountBadge` (`layout.Badged`) to `platformd` (so the menu and its parent group show the count) and renders those pending items inside the screen using `targetlist.TargetList` with `Tone: "danger"` (white card + red dot in the top-right corner), where tapping an item opens the fix directly — never invent a custom warning banner per module.
 - A toast is `As(Inverse)` on every device and severity; severity is `role=status|alert`, never colour. On a phone it docks below the header (`DockedClear`), never over it. `platformd.Auto()` floors at 4 s.
 - An error toast stays until dismissed (`Notify` makes `Auto()` persistent for `Error`); a message names the action, then the cause ("Could not save: …"); an identical one is not stacked.
 - On a phone the detail panel of the list/detail strip takes the full width (`MasterDetail(Full)`): no sliver of the list beside the form.

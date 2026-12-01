@@ -22,8 +22,8 @@ build fails, a panic shows or the screen was not looked at; a daemon that did no
 
 When discussing UI/design tweaks or receiving screenshots from the user, a project is already running in `webtyp`.
 Never guess layout, DOM structure or CSS context: inspect the live running project through the `webtyp` MCP
-(`list_development`, `browser_inspect_element`, `browser_get_styles`, `browser_screenshot`) before proposing or
-writing a plan, so every proposal and plan rests on exact live elements.
+(`list_development`, `browser_get_selected_element`, `browser_inspect_element`, `browser_get_styles`, `browser_screenshot`) before proposing, editing or writing a plan, so every proposal and plan rests on exact live elements.
+When the user says they selected an element on the page, call `browser_get_selected_element` **first** (before saving any file, since a rebuild reloads the page and clears the selection).
 
 ## IDE config — written automatically at startup (`app.ConfigureIDEs`)
 
