@@ -10,7 +10,7 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 ```text
 /
 ├── config/                    // the composition root: App (shared), services (backend), screens (browser)
-│   ├── app.go                 // no tag: var App = appkit.App{Name, TenantID, Timezone, Countries, SignIn, Modules, Log} — the modules once, in build order
+│   ├── app.go                 // no tag: var App = appkit.App{Name, TenantID, Timezone, Countries, SignIn, Modules, Log, OpenToAgents} — the modules once, in build order; OpenToAgents = what an AI agent may use
 │   ├── css.go                 // !wasm: RootCSS() global theme (read by sitec)
 │   ├── deploy.go              // deploy: deploy.Plan, read by AST, linked by no binary
 │   ├── pwa.go                 // !wasm: PWA() manifest config
@@ -18,7 +18,6 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 │   ├── services/              // package services (server and Worker; never imported by web/browser)
 │   │   ├── backend.go         // var Backend = backend.Backend{Events, API, Agents, Public, Routes, Modules}
 │   │   ├── server.go          // !wasm: var Server = backend.Server{Database, NewIDs} (a Worker adds edge.go: wasm)
-│   │   ├── mcp.go             // MCPTools() — operations an agent may call
 │   │   ├── migrations.go      // !wasm: GENERATED: var Schema = ddl.Schema{...} in App.Modules order
 │   │   └── removed.go         // !wasm: GENERATED: var Removed = []ddl.Removed{} (written once; edited by webtyp dev)
 │   └── screens/               // package screens (browser only; never imported by web/server)
