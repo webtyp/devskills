@@ -89,4 +89,4 @@ Rationale that must outlive a plan goes to permanent docs before dispatch: **doc
 6. **Put each new answer in the skill that owns it** (same turn), so the next plan is born with it.
 7. **A module too big for one session, or a session that failed twice:** split it in two plans, dispatch one, then the other (**crud-module-migration** §6).
 
-Never tell the executor to run local dev tools (`webtyp`) or capture screenshots in headless CI (verify `web/browser` with `go build ./web/browser`).
+Never tell the executor to run local dev tools (`webtyp`) or capture screenshots in headless CI (verify `web/browser` with `GOOS=js GOARCH=wasm go build -tags browser -o /dev/null ./web/browser`: without `-o`, `go build` of one main package writes a binary named after the folder — `./browser` — into the working directory, and it gets committed).
