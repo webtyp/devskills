@@ -11,7 +11,7 @@ Background, prior art and rejected alternatives: `webtyp/docs/UI_CONSISTENCY_DES
 ## Who draws what
 
 - **Fields → `form`.** A module declares a model; `form.New(model)` draws it. Never a hand-written `Input(...)` or a field stylesheet in a module.
-- **Module title → `platformd`** (`<h1>` in the header, large, beside the app's mark; the app's name and version live in the panel the mark opens, never beside the title). Content has only `<h2>` via `style.Heading()`; no component fixes a title's size or weight.
+- **Module title → `platformd`** (`<h1>` in the header, large, beside the app's mark; the app's name and version live in the panel the mark opens, never beside the title). Content has only `<h2>` via `widgetstyle.Heading()`; no component fixes a title's size or weight.
 - A module's own pieces nobody reuses (floor plan, schedule editor) are styled in the module.
 
 ## A module explains itself (user rule, 2026-10-20)
@@ -33,7 +33,7 @@ The shared mechanism (module description, "?" button, welcome card, empty state 
 ## Form
 
 - Label **above** the control: translated, never truncated, never on the border. Help, then error, below; the error replaces the help.
-- **1 column on a phone, at most 2 on a desktop**, by the form's own width (`style.Grid(2, style.ColumnMedium, …)`); textarea and submit `SpanFull`. No width cap.
+- **1 column on a phone, at most 2 on a desktop**, by the form's own width (`widgetstyle.Grid(2, widgetstyle.ColumnMedium, …)`); textarea and submit `SpanFull`. No width cap.
 - Validate **on blur and on submit**, never per keystroke.
 - Every field with a widget declares `Label` (English key). A lone checkbox carries its text once, inside the option (no label above, full row). A select with no value shows a prompt option. A radio group names itself with `role=radiogroup` + `aria-labelledby`; never render a title equal to the field name.
 - `Radio` = chips. The renderer writes **no colour** (`--color-*` in markup is a defect; `form/tests` guards it).
@@ -47,8 +47,8 @@ The shared mechanism (module description, "?" button, welcome card, empty state 
 - **Outline = passing state, fill = confirmed:** selected and pressed are an amber **fill**; hover is a **1 px** amber outline, focus **2 px**. A hover never paints the content.
 - **Icon buttons** (a bare glyph with no box, like the (i) help): hover and press **recolour the glyph** (muted → accent) — no ring, no box, no fill behind it; keyboard focus keeps the accent ring so it stays visible. The outline rule above is for boxes (fields, rows).
 - **Data** (codes, counts, tags) is **neutral** (outlined or tonal), never primary-filled. In a list row it rides the bottom-right edge out of the flow (`OnEdge`), so the label keeps the full width and the tag never wraps.
-- Recipes: `style.AccentOutline` for a hover/focus outline that repaints nothing; `style.Picker()` (on a part carrying `widget.PartSelect`) for a `<select>`'s native list, which only `appearance: base-select` can recolour — native elsewhere.
-- A colour the theme should own is never written in markup or `css.go`: use a recipe, and a missing recipe is a `widget/style` defect (**widget-styling**).
+- Recipes: `widgetstyle.AccentOutline` for a hover/focus outline that repaints nothing; `widgetstyle.Picker()` (on a part carrying `widget.PartSelect`) for a `<select>`'s native list, which only `appearance: base-select` can recolour — native elsewhere.
+- A colour the theme should own is never written in markup or `css.go`: use a recipe, and a missing recipe is a `widgetstyle` defect (**widget-styling**).
 
 ## Messages and the phone strip
 

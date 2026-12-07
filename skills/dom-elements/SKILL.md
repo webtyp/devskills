@@ -110,7 +110,7 @@ Binding helpers: `Bind`, `BindText`, `BindTextFunc`, `BindAttr`,
 
 **Never pass `"style"` to `Attr`, `BindAttr`, or `BindAttrFunc`:** `dom` panics
 because inline `style="..."` violates strict CSP (`style-src 'self'`). Use CSS
-classes (`widget/style`) or `StyleProp` / `BindStyleProp` / `BindStylePropFunc`
+classes (`widgetstyle`) or `StyleProp` / `BindStyleProp` / `BindStylePropFunc`
 (CSSOM `element.style.setProperty`, allowed by CSP).
 
 ## Serializing

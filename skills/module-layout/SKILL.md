@@ -35,8 +35,8 @@ STATUS (remove this line when ARCHITECTURE_MASTER_PLAN closes): **being replaced
 | Dir | Holds |
 |---|---|
 | `migrate/` | `Migrate(conn ddl.Execer, c ddl.Compiler) error`: every table in foreign-key order, with a test of that order |
-| `ui/` | no destination tag on render files; asset producers (`css.go`, `svg.go`, `image.go`…) `!wasm`; `ID`, `Label`, icons, `Screens(d view.BrowserDeps) []view.Screen`; a select filled from another list is a `view.Lookup` of the screen; never imports `layout` |
-| `seed/` | `Load(m, tenantID) (Data, error)` through the module's own methods; `demo.go` (`wasm`): `Demo() (view.Demo, error)`, the runnable demo over `storage/mem` (skill **app-modules**). A module has no `web/` folder |
+| `ui/` | no build tag; asset producers (`css.go`, `svg.go`, `image.go`…) in `ui/buildassets/` as package functions; `ID`, `Label`, icons, `Screens(d view.BrowserDeps) []view.Screen`; a select filled from another list is a `view.Lookup` of the screen; never imports `layout` |
+| `seed/` | `Load(m, tenantID) (Data, error)` through the module's own methods; `demo.go` (no tag): `Demo() (view.Demo, error)`, the runnable demo over `storage/mem` (skill **app-modules**). A module has no `web/` folder |
 | `tests/` | external package; `setup_test.go` holds the helpers (`newModule`, `new<Entity>`, `testTenant`, a test `IDGenerator`); one file per area; conformance suites in their own file; a constant used by untagged tests never lives in a `!wasm` file |
 
 Root files beside the code: `lang.json` (positional, no `default`), `AGENTS.md`, `README.md` (quick start, operations table generated from `MountOperations`, readers, key files), `docs/ARCHITECTURE.md`, `docs/diagrams/database.md` (Mermaid ERD).

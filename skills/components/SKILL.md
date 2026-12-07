@@ -5,7 +5,7 @@ description: Creating a component in webtyp/components — the two-word naming r
 
 # Components
 
-One sub-package per component: `webtyp/components/<name>/`. Neighbours: dom tree **dom-elements** · stylesheet **widget-styling** · icons **ui-icons** · images **ui-images** · WASM stdlib **wasm**. A new `widget.Part`, `style` option or exported field: **api-design** first; a recipe `widget/style` lacks is a defect there, never hand-composed here.
+One sub-package per component: `webtyp/components/<name>/`. Neighbours: dom tree **dom-elements** · stylesheet **widget-styling** · icons **ui-icons** · images **ui-images** · WASM stdlib **wasm**. A new `widget.Part`, `style` option or exported field: **api-design** first; a recipe `widgetstyle` lacks is a defect there, never hand-composed here.
 
 ## Naming — two words: `<characteristic><generic class>`
 
@@ -19,15 +19,17 @@ Package and struct: `modaldialog/ModalDialog`, `themetoggle/ThemeToggle`, `actio
 
 ```
 rangeslider/
-├── rangeslider.go       # struct, Render(), interactivity (no front.go)
-├── css.go               # //go:build !wasm
-├── svg.go               # //go:build !wasm, only if it ships glyphs
-├── image.go             # only if it ships rasters
-├── rangeslider_test.go  # //go:build !wasm
+├── rangeslider.go       # name, parts, the struct, WidgetName/WidgetKind, Render(), interactivity
+├── buildassets/         # runs only while sitec builds; never ships
+│   ├── css.go           # func RenderCSS() *css.Stylesheet { return widgetstyle.For(&rangeslider.RangeSlider{})… }
+│   ├── svg.go           # func IconSvg() *sprite.Sprite, only if it ships glyphs
+│   └── image.go         # only if it ships rasters
+├── rangeslider_test.go
+
 └── README.md
 ```
 
-`css.go`/`svg.go`/`js.go`/`html.go`/`image.go` are found by name; any other name is invisible. No `ssr.go`, no `.css` files.
+A component has **no `frontend/` and no `backend/`**: it has no server code, and a browser API it needs (camera, storage) is an interface it receives from the screen, which passes the browser implementation (`media/frontend`), never an import inside the component (owner, 2026-12-04). `buildassets/css.go`, `svg.go`, `js.go`, `html.go`, `image.go` are found by name (sitec reads `X/buildassets` when the page reaches `X`); any other name is invisible. No build tag in any file (**project-layout** «Sides»). No `ssr.go`, no `.css` files.
 
 ## Identity — no class string by hand
 
@@ -52,7 +54,7 @@ func (c *RangeSlider) WidgetKind() widget.Kind { return widget.Region }
 
 ## Off-screen cost is not the component's
 
-A component never decides to unmount itself or to skip rendering when off screen: the chassis and `widget/style` do it for every component at once (skill **wasm**, «What is not on screen costs nothing»).
+A component never decides to unmount itself or to skip rendering when off screen: the chassis and `widgetstyle` do it for every component at once (skill **wasm**, «What is not on screen costs nothing»).
 
 Screens and steps inside a screen are mounted only while current: `layout.NewDeck` for the screens that slide (`platformd`), `layout.NewStepDeck` for the steps of a screen; never a hand-written `dom.Show` per step. On return, `dom` runs `Init` again, then `Render`, so every `Init` must be repeatable: long-lived subscriptions go in the constructor, timers stop in `ctx.OnCleanup`. STATUS (remove this line when RENDER_RESOURCES_MASTER_PLAN closes): `layout.Deck` is local, not published.
 

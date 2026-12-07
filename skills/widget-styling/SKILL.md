@@ -1,6 +1,6 @@
 ---
 name: widget-styling
-description: Writing a stylesheet with the webtyp/widget/style DSL — style.For builder, parts and states, composed recipes over hand-composition, allowed tokens, and the rule that a missing recipe is a defect in widget/style. Use when writing or reviewing any css.go.
+description: Writing a stylesheet with the webtyp/widgetstyle DSL — widgetstyle.For builder, parts and states, composed recipes over hand-composition, allowed tokens, and the rule that a missing recipe is a defect in widgetstyle. Use when writing or reviewing any css.go.
 ---
 
 # Stylesheets — the `style` DSL
@@ -10,36 +10,36 @@ and nothing is `//go:embed`-ed.
 
 ## Where it lives
 
-`css.go`, with `//go:build !wasm`. The filename is the contract — any other
-name is invisible to `webtyp/ssr`. (`ssr.go` is an eliminated convention.)
+`<package>/buildassets/css.go`, a package function, no build tag (**project-layout** «Sides»; the
+same idea as vanilla-extract's `.css.ts`: runs at build time, nothing of it ships). The
+filename is the contract — any other name is invisible to `sitec`.
 
 ```go
-//go:build !wasm
-
-package rangeslider
+package buildassets
 
 import (
+    "webtyp.com/components/rangeslider"
     "webtyp.com/css"
     "webtyp.com/widget"
-    "webtyp.com/widget/style"
+    "webtyp.com/widgetstyle"
 )
 
-func (c *RangeSlider) RenderCSS() *css.Stylesheet {
-    return style.For(c).
+func RenderCSS() *css.Stylesheet {
+    return widgetstyle.For(&rangeslider.RangeSlider{}).
         Root(
-            style.Row(style.Space4),
-            style.As(style.Inset),
-            style.Pad(style.Space2),
+            widgetstyle.Row(widgetstyle.Space4),
+            widgetstyle.As(widgetstyle.Inset),
+            widgetstyle.Pad(widgetstyle.Space2),
         ).
         Part(PartItem,
-            style.Row(style.Space2),
-            style.CenterContent(),
+            widgetstyle.Row(widgetstyle.Space2),
+            widgetstyle.CenterContent(),
         ).
         When(widget.Current, PartItem,
-            style.As(style.AccentInverse),
+            widgetstyle.As(widgetstyle.AccentInverse),
         ).
         Cue(widget.Hover, PartItem,
-            style.As(style.AccentHover),
+            widgetstyle.As(widgetstyle.AccentHover),
         ).
         Stylesheet()
 }
@@ -47,7 +47,7 @@ func (c *RangeSlider) RenderCSS() *css.Stylesheet {
 
 `RenderCSS()` returns `*css.Stylesheet` — never a `string`.
 
-## Builder methods on `*style.Sheet`
+## Builder methods on `*widgetstyle.Sheet`
 
 `Root`, `Part`, `Within`, `When`, `WhenWithin`, `Cue`, `CueWithin`,
 `CueWithinHover`, `CueAcross`, `StateAcross`, `On`, `OnlyOn`, then
@@ -68,7 +68,7 @@ declarations (**testing** → «What deserves a test»).
 When `style` ships a recipe for the thing, use it. The parts are frequently
 **not** safely composable by hand, and the recipe's doc says so.
 
-`style.Button(Surface)` is *the* recipe for anything the user presses. Its doc
+`widgetstyle.Button(Surface)` is *the* recipe for anything the user presses. Its doc
 records why: `KeepSize()` looks like the way to stop a button filling its panel
 and is not — it emits flex-shrink/grow, which govern the **main** axis, while a
 button inside a `Stack` is stretched across the **cross** axis by
@@ -84,22 +84,22 @@ text column + chip) adds `OneLine()` and gives `Grow()` to the part that yields.
 Use `SkipOffscreen()` (`content-visibility: auto` + `contain-intrinsic-block-size: auto var(--control-height, …)`) on repeating framework containers (floor card, list row, page section) that do not wrap a `Flyout`, `Backdrop(Viewport)`, or `OnEdge` overhang.
 A horizontal strip that shows N whole children and slides to the next (two floor plans side by side, one on a phone)
 is `ScrollRow(gap)` + `PagesInView(n)`, with `On(css.Mobile, …, PagesInView(1))`; never a hand-written width.
-To visually push back a reference layer or unselected siblings, bind `widget.Receded` and declare `When(widget.Receded, part, style.Recede(style.Dim))` (or `style.DimBlur`), adding `style.PassThrough()` when pointer events should reach the layer underneath.
+To visually push back a reference layer or unselected siblings, bind `widget.Receded` and declare `When(widget.Receded, part, widgetstyle.Recede(widgetstyle.Dim))` (or `widgetstyle.DimBlur`), adding `widgetstyle.PassThrough()` when pointer events should reach the layer underneath.
 
 A recipe that already derives a treatment does not want a second one:
 `Button` derives hover, focus and press from its own family, so adding a
 `Cue(widget.Hover, …)` on top is redundant composition and `Validate()` may
 reject it.
 
-## A missing recipe is a defect in `widget/style`
+## A missing recipe is a defect in `widgetstyle`
 
 If the rule you need has no recipe, **stop**. That is a defect in
-`webtyp/widget/style`, and it gets its own `docs/PLAN.md` in that repository.
+`webtyp/widgetstyle`, and it gets its own `docs/PLAN.md` in that repository.
 It is never hand-composed at the call site. Fix at the root, never at the leaf
 (skill **api-design**).
 **Transitions are single-source (DRY):** no component or layout may invent its
 own transition speed, delay, or easing — every animated effect comes from one
-shared signature/recipe in `widget/style` backed by `webtyp/css` tokens.
+shared signature/recipe in `widgetstyle` backed by `webtyp/css` tokens.
 
 ## Never hardcode a value
 
@@ -117,8 +117,8 @@ allowed token. `components/conformance_test.go` holds the list — ~109 tokens:
 
 Anything else fails the conformance test.
 
-Scales are typed, not raw: `style.Space2`, `style.TextSm`, `style.IconSm`,
-`style.RadiusMd`, `style.MotionBase`, and the `style.Surface` family
+Scales are typed, not raw: `widgetstyle.Space2`, `widgetstyle.TextSm`, `widgetstyle.IconSm`,
+`widgetstyle.RadiusMd`, `widgetstyle.MotionBase`, and the `widgetstyle.Surface` family
 (`Page`, `Panel`, `Inset`, `Primary`, `Secondary`, `Highlight`, `Accent`,
 `AccentWash`, `AccentInverse`, `AccentHover`, `Success`, `Danger`,
 `DangerWash`, `Subtle`, `Bare`, `Inactive`).
@@ -133,7 +133,7 @@ geometry only**; its look is the package's `css.go` with this DSL — an SVG dra
 (shape), `Ink(s)` (text), `Line(s)` (stroke, no fill) and `Dashed()`. A file opened outside the app
 (a checked-in `.svg`) embeds that same sheet, generated: `css.Theme(css.DefaultLight()).String()` plus the
 package's `RenderCSS().String()`. A look the DSL cannot express yet is a missing recipe: plan in
-`widget/style` (above), never a hand-written fallback.
+`widgetstyle` (above), never a hand-written fallback.
 
 ## Never declare `:root` or `RootCSS()`
 

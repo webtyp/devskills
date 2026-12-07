@@ -23,7 +23,7 @@ Ask before writing one: **"does it fail when the product is broken, and only the
 - **Integration with real models runs in `webtyp/agenteval`'s laboratory** (agent + avatar + UI in the browser, never a lab page per app); every run's findings go to `agenteval/docs/REAL_TESTS.md`.
 - Structural guards are written **once per repo** (a conformance suite: stylesheets validate, classes match, Kind allows states), never copied per component.
 - One test per behaviour, through the public API, the way a consumer uses it.
-- **A fixture mirrors the real layout (skill project-layout)**: mains in `web/<binary>/main.go`, `browser`-tagged files where a package is shared, dependencies from another module, `!wasm` asset files. A fixture simpler than the layout it stands for (untagged `main.go`, everything in one module) passes with the bug present.
+- **A fixture mirrors the real layout (skill project-layout)**: mains in `web/<binary>/main.go`, `frontend/`/`backend/` folders where a package is shared, dependencies from another module, asset files in `backend/`. A fixture simpler than the layout it stands for (untagged `main.go`, everything in one module) passes with the bug present.
 - **Search before you write.** Before adding a test, grep the repo's tests for the behaviour, the symbol and the message it would assert. A test that already pins the scenario is **extended** (same fixture, one more assertion); a test that pins a behaviour you are deliberately changing is **updated or deleted** — never left failing, never shadowed by a second test. A new test is justified only by a scenario no existing one reaches; say which tests were extended, updated and new.
 
 ## Domain tests — documented, named by area, owned by the right repo
@@ -73,10 +73,10 @@ Ask before writing one: **"does it fail when the product is broken, and only the
 
 - **Automated tests own correctness; manual review is ONLY for look & feel.** Every functional behaviour — auth gates, validation, error codes, state transitions, data isolation, secret/token verification — MUST be covered by an automated test, exercised with the same severity locally and in the deployed target. The **only** thing a developer verifies by hand is the visual result and the user experience (layout, spacing, copy, flow), because taste cannot be automated. This forbids the tempting shortcuts: no `if dev` branch that skips a check, no seeded fixtures that production lacks, no behaviour that differs between local and deployed "to make local testing easier". If something is awkward to test locally, the answer is an injectable fake or a test seam — never a divergent code path. The seam is either a real dependency a consumer also injects, or it stays unexported and is used from a justified root-level test; it is never a public symbol added for the test.
 
-- **WASM/Stlib Dual Testing Pattern:**
-    - **Separation:** Use build tags for isomorphic code (`frontWasm_test.go` -> `//go:build wasm`, `backStlib_test.go` -> `//go:build !wasm`).
-    - **One pass per destination:** `gotest` runs native (server), `GOOS=js GOARCH=wasm` (Worker and shared wasm, compile + vet) and `GOOS=js GOARCH=wasm -tags browser` in headless Chrome (browser files, view tests). A `browser` test never runs natively.
-    - **Shared Logic:** Both files MUST call a shared test runner (e.g., `RunAPITests(t)`) to avoid duplication.
+- **Frontend/backend testing pattern:**
+    - **Separation by folder:** a test of `frontend/` lives in `frontend/` and runs in headless Chrome (`gotest`'s browser pass runs only `frontend/` packages); the root and `backend/` run natively. No build tag in a test file.
+    - **One pass per side:** `gotest` runs the native passes (vet, style, tests, coverage) over everything but `frontend/`, and the browser pass over `frontend/`.
+    - **Shared logic:** a behaviour both sides must keep is one test runner (e.g. `RunAPITests(t)`) called from each side's test, never two copies.
     - **Unified Setup:** Use a single `setup_test.go` to initialize the library/test server once.
 
 - **Diagram-Driven Testing (DDT) & Black-Box Validation:**

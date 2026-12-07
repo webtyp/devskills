@@ -16,7 +16,7 @@ A screen is **data** (`view.Screen`): a leaf has `Presenter` + `Permission`, a g
 | File | Tag | Why |
 |---|---|---|
 | `<m>.go`, `ui/*.go` | none | imported only by `config/services` (backend) or `config/screens` (ui) |
-| `svg.go`, `css.go` | `//go:build !wasm` | read by `sitec` at build time; never in the browser nor the Worker |
+| `ui/buildassets/svg.go`, `ui/buildassets/css.go` | none | package functions `sitec` runs while building; `sitec` refuses a page or edge module that reaches a `buildassets` package |
 
 ## Rules
 
@@ -34,8 +34,8 @@ A screen is **data** (`view.Screen`): a leaf has `Presenter` + `Permission`, a g
 
 The app writes **no** `modules/<m>/`; it imports `<m>/ui` from its registry. The module repo carries:
 
-- `<m>/ui` — `ID`, `Label`, `Screens(d view.BrowserDeps) []view.Screen` with **no tag** (only the browser main imports `ui`), its asset producers (`css.go`, `svg.go`, `image.go`…) `!wasm`. Neither the root nor `ui` imports `layout` (exception: a `Component` screen built with `layout/chatview`/`crudview`/`twocolumns`, or implementing `layout.UsesNotifier`; never `platformd`), so a `layout` release does not force a module release. A `Component` screen tells the user «saved» or an error through the platform's notices (`UseNotifier(layout.Notifier)` + `Notify(msgtype.Success|Error, msg, layout.Auto())`), never a status line of its own.
-- `<m>/seed` — `Load(...) (Data, error)`, demo data through the module's own methods, and `demo.go` (`//go:build wasm`) with `func Demo() (view.Demo, error)`: the runnable demo (`storage/mem` + seed + `ui.Screens`). **A screen is built and tested there, never in the app.** A module has **no `web/` folder**: `webtyp` at the module root finds `seed.Demo`, generates the browser main outside the repo (`os.UserCacheDir()/webtyp/demos/<hash>/`, `app/demo_module.go`) and draws it with `layout`, so the module's `go.mod` never lists `layout`.
+- `<m>/ui` — `ID`, `Label`, `Screens(d view.BrowserDeps) []view.Screen` with **no tag** (only the browser main imports `ui`), its asset producers (`css.go`, `svg.go`, `image.go`…) in `ui/buildassets/` as package functions, no tag. Neither the root nor `ui` imports `layout` (exception: a `Component` screen built with `layout/chatview`/`crudview`/`twocolumns`, or implementing `layout.UsesNotifier`; never `platformd`), so a `layout` release does not force a module release. A `Component` screen tells the user «saved» or an error through the platform's notices (`UseNotifier(layout.Notifier)` + `Notify(msgtype.Success|Error, msg, layout.Auto())`), never a status line of its own.
+- `<m>/seed` — `Load(...) (Data, error)`, demo data through the module's own methods, and `demo.go` (no tag: only the demo main imports `seed`) with `func Demo() (view.Demo, error)`: the runnable demo (`storage/mem` + seed + `ui.Screens`). **A screen is built and tested there, never in the app.** A module has **no `web/` folder**: `webtyp` at the module root finds `seed.Demo`, generates the browser main outside the repo (`os.UserCacheDir()/webtyp/demos/<hash>/`, `app/demo_module.go`) and draws it with `layout`, so the module's `go.mod` never lists `layout`.
 
 Modules never import each other (skill **module-layout**): each one is autonomous and talks to another only through a narrow interface it declares; a screen mixing modules lives in the app, which wires those interfaces. A module calls another's interface only inside an operation, never in `New`, so the build order never couples them; when two modules need each other, the app hands one a small adapter that finds the other at call time (`backend.FindBuiltModule`). When modules wire each other, `modules/server.go` returns a typed struct with `Operations() []router.OperationModule`.
 
