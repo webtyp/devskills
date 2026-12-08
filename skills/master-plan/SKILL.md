@@ -40,7 +40,7 @@ Long chats grow until the agent loses focus; the owner prefers to **start a new 
 **P<n> — <title>.** <one or two lines of context>. A) … B) … **Recomiendo X**: <why, with file:line>. Respuesta:
 
 ## Decisiones por implementar
-| # | Decisión | Dónde se implementa |
+| # | Decisión | Dónde se implementa |   ← "dónde" names the story (H-<DOMAIN>-<NN>) that walks each case of the decision (**testing**)
 
 ## Fases
 | Fase | Repo | Qué | Estado |
