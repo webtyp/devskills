@@ -39,6 +39,8 @@ The app writes **no** `modules/<m>/`; it imports `<m>/ui` from its registry. The
 
 Modules never import each other (skill **module-layout**): each one is autonomous and talks to another only through a narrow interface it declares; a screen mixing modules lives in the app, which wires those interfaces. A module calls another's interface only inside an operation, never in `New`, so the build order never couples them; when two modules need each other, the app hands one a small adapter that finds the other at call time (`backend.FindBuiltModule`). When modules wire each other, `modules/server.go` returns a typed struct with `Operations() []router.OperationModule`.
 
+**A printable document is injected, never built in the module** (owner, 2026-12-08): a module never imports `webtyp/pdf`; it declares the data and a narrow interface to draw it (`appointment_booking/ui.VoucherRenderer` in `Steps.Voucher`), the app implements it with `webtyp/pdf` and its own letterhead/theme, and the module's demo and tests pass a double.
+
 ## Webhooks and provider returns — never trust the request
 
 A provider calling back (payment return, signed webhook) is a route of **that provider's adapter package**, mounted by the app

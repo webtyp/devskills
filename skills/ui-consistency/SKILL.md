@@ -37,6 +37,7 @@ The shared mechanism (module description, "?" button, welcome card, empty state 
 - Validate **on blur and on submit**, never per keystroke.
 - Every field with a widget declares `Label` (English key). A lone checkbox carries its text once, inside the option (no label above, full row). A select with no value shows a prompt option. A radio group names itself with `role=radiogroup` + `aria-labelledby`; never render a title equal to the field name.
 - `Radio` = chips. The renderer writes **no colour** (`--color-*` in markup is a defect; `form/tests` guards it).
+- **One input box, two density scales:** every input control (`form`, `selectsearch`, `searchbar`, `agedate`, `calendarslider` collapsed) uses `widgetstyle.InputBox()` (Field surface, `RadiusMd`, `--control-height`: `2.5rem`/40 px on desktop, `3rem`/48 px on mobile/coarse pointer) with subtle `IconSm` glyphs in `currentColor` — never a primary-filled `IconCap()` on inputs. Input dropdowns (`selectsearch`) float with `Raise(Popover)` and a transparent click-outside backdrop on desktop (`On(css.Mobile, PartBackdrop, Veil())` only on phones), preserve the chosen value on open/`Esc`/outside-click (only `×` clears), and support `↓`/`↑`/`Enter`/`Esc`, `MaxVisible`, and `OnCreate`. STATUS (remove this line when INPUT_STANDARDIZATION_MASTER_PLAN closes): local, not published yet.
 
 ## Colour roles
 
