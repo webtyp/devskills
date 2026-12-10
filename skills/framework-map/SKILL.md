@@ -45,29 +45,30 @@ are imported where needed; build, dev and deploy never enter the app, except `de
 
 Repos grouped by domain. 🟢 one clear job, in the right domain · 🔴 a defect listed below. Only the
 framework (`webtyp`); apps that consume it and their modules are not part of the map. Who imports whom inside and between domains is drawn in each domain's skill, not here.
+Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(server)`, `(build)` mark single-side repos, and `(browser-base)` marks the `syscall/js` bridge layer (`dom`, `js`) where `wasm`/`!wasm` is allowed.
 
 | Component | Repos | Skill |
 |---|---|---|
 | base | 🟢 `fmt`, 🟢 `time`, 🟢 `calendar`, 🟢 `context`, 🟢 `filepath`, 🟢 `crypto`, 🟢 `unixid`, 🟢 `msgtype`, 🟢 `color`, 🟢 `font` | [wasm](../wasm/SKILL.md) |
 | codec | 🟢 `json`, 🟢 `escape`, 🟢 `base64`, 🔴 `binary` | [wasm](../wasm/SKILL.md) |
 | texts | 🔴 `lang` | [translations](../translations/SKILL.md), [langc](../langc/SKILL.md) |
-| configuration | 🟢 `env`, 🟢 `keyring`, 🟢 `dbus` | [secrets](../secrets/SKILL.md) |
-| model and definitions | 🟢 `model`, 🟢 `input`, 🟢 `definitioncheck`, 🟢 `definitionc` (`input` holds the field kinds of a definition, not screens; `definitionc` is the generator) | [form-codegen](../form-codegen/SKILL.md) |
+| configuration | 🟢 `env` `(server)`, 🟢 `keyring` `(server)`, 🟢 `dbus` `(server)` | [secrets](../secrets/SKILL.md) |
+| model and definitions | 🟢 `model`, 🟢 `input`, 🟢 `definitioncheck` `(build)`, 🟢 `definitionc` `(build)` (`input` holds the field kinds of a definition, not screens; `definitionc` is the generator) | [form-codegen](../form-codegen/SKILL.md) |
 | operations | 🟢 `crud` | [crud-module-migration](../crud-module-migration/SKILL.md) |
-| database | 🟢 `storage`, 🟢 `orm`, 🟢 `ddl`, 🟢 `migrate`, 🟢 `sqlt`, 🟢 `sqlite`, 🟢 `postgres`, 🟢 `indexdb`, 🟢 `changelog`, 🟢 `columncipher`, 🟢 `dataimport` | [isomorphic-libraries](../isomorphic-libraries/SKILL.md) |
+| database | 🟢 `storage`, 🟢 `orm`, 🟢 `ddl`, 🟢 `migrate` `(server)`, 🟢 `sqlt` `(server)`, 🟢 `sqlite` `(server)`, 🟢 `postgres` `(server)`, 🟢 `indexdb` `(browser)`, 🟢 `changelog`, 🟢 `columncipher`, 🟢 `dataimport` `(server)` | [isomorphic-libraries](../isomorphic-libraries/SKILL.md) |
 | offline sync | 🔴 `dbsync`, 🟢 `outbox` | none yet |
-| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls`, 🟢 `backoff`, 🟢 `notify`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
-| transport | 🟢 `router`, 🟢 `rpc`, 🟢 `mcp`, 🟢 `fetch`, 🟢 `sse`, 🟢 `idempotency`, 🔴 `server`, 🔴 `broker` | [api-harness](../api-harness/SKILL.md) rules 10–11 |
+| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `notify` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
+| transport | 🟢 `router`, 🟢 `rpc`, 🟢 `mcp` `(server)`, 🟢 `fetch`, 🟢 `sse`, 🟢 `idempotency`, 🔴 `server` `(server)`, 🔴 `broker` `(server)` | [api-harness](../api-harness/SKILL.md) rules 10–11 |
 | sign-in and permissions | 🔴 `auth`, 🟢 `rbac`, 🟢 `access`, 🟢 `user`, 🟢 `webauthn`, 🟢 `jwt` | [sign-in-and-permissions](../sign-in-and-permissions/SKILL.md) |
-| screens | 🟢 `view`, 🟢 `form`, 🟢 `components`, 🟢 `widget`, 🟢 `dom`, 🟢 `html`, 🟢 `css`, 🟢 `svg`, 🟢 `icons`, 🟢 `avatar`, 🔴 `layout` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
+| screens | 🟢 `view`, 🟢 `form` `(browser)`, 🟢 `components` `(browser)`, 🟢 `widget`, 🟢 `dom` `(browser-base)`, 🟢 `html`, 🟢 `css` `(build)`, 🟢 `svg` `(build)`, 🟢 `icons` `(build)`, 🟢 `avatar` `(browser)`, 🔴 `layout` `(browser)` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
 | app | 🟢 `appkit`, 🟢 `preferences` (a person's or a device's choices: theme, language, pinned menu; `preferences/mine` keeps the person's on the server, built by `appkit` in any app with a sign-in), each app's `config/` | [project-layout](../project-layout/SKILL.md), [app-server-main](../app-server-main/SKILL.md) |
 | domain values | 🟢 `money`, 🟢 `stock`, 🟢 `network`, 🟢 `country` | [module-layout](../module-layout/SKILL.md) |
-| files and images | 🟢 `files`, 🟢 `disk`, 🟢 `opfs`, 🟢 `filetype`, 🟢 `artifacts`, 🔴 `image`, 🔴 `imagemin` | [ui-images](../ui-images/SKILL.md) |
-| documents | 🟢 `document`, 🔴 `pdf`, 🟢 `print`, 🟢 `printhtml`, 🟢 `chart`, 🟢 `qr` | [printable-documents](../printable-documents/SKILL.md) |
-| browser platform | 🟢 `await`, 🟢 `jsvalue`, 🟢 `js`, 🟢 `device`, 🟢 `media`, 🔴 `pwa` | [wasm](../wasm/SKILL.md) |
-| AI and voice | 🟢 `agent`, 🟢 `agentcontext`, 🟢 `agenttools` (an entity seen by an agent: `For`, `Run`), 🟢 `webmcp` (registers the open screen's agent tools in the browser's `document.modelContext`; reader side `Available`/`Run`), 🟢 `agentmemory`, 🟢 `agentworker`, 🟢 `agenteval`, 🟢 `llm`, 🟢 `qwen`, 🟢 `lfm`, 🟢 `decoder`, 🟢 `encoder`, 🟢 `tokenizer`, 🟢 `nn`, 🟢 `weights`, 🟢 `weightsc`, 🟢 `embed`, 🟢 `bekko`, 🟢 `vector`, 🟢 `vectordb`, 🟢 `audio`, 🟢 `phoneme`, 🟢 `stt`, 🟢 `tts`, 🔴 `retrieval` | none yet |
-| build and dev | 🟢 `app`, 🟢 `appkitc`, 🟢 `sitec`, 🟢 `gobuild`, 🟢 `devflow`, 🟢 `devtui`, 🟢 `tui`, 🟢 `devwatch`, 🟢 `devbrowser`, 🟢 `devharness`, 🟢 `devtools`, 🟢 `erd`, 🟢 `sqlmcp`, 🟢 `devskills`, 🟢 `gocheck`, 🟢 `gorun`, 🟢 `command`, 🟢 `modfind`, 🟢 `depfind`, 🟢 `git`, 🟢 `wizard`, 🟢 `markdown`, 🟢 `kvdb`, 🟢 `installer`, 🟢 `goinstall`, 🟢 `tinygo`, 🟢 `wasmbrowsertest`, 🟢 `screenshot` | [webtyp-app](../webtyp-app/SKILL.md), [testing](../testing/SKILL.md) |
-| deploy | 🟢 `deploy`, 🟢 `goflare`, 🟢 `cloudflare`, 🟢 `github`, 🟢 `ghaction`, 🟢 `gorelease`, 🟢 `sitepub`, 🟢 `selfupdate`, 🟢 `update` | [app-rest-edge](../app-rest-edge/SKILL.md), [secrets](../secrets/SKILL.md), [binary-release](../binary-release/SKILL.md) |
+| files and images | 🟢 `files`, 🟢 `disk` `(server)`, 🟢 `opfs` `(browser)`, 🟢 `filetype`, 🟢 `artifacts`, 🔴 `image`, 🔴 `imagemin` `(build)` | [ui-images](../ui-images/SKILL.md) |
+| documents | 🟢 `document`, 🔴 `pdf`, 🟢 `print` `(browser)`, 🟢 `printhtml`, 🟢 `chart`, 🟢 `qr` | [printable-documents](../printable-documents/SKILL.md) |
+| browser platform | 🟢 `await`, 🟢 `jsvalue`, 🟢 `js` `(browser-base)`, 🟢 `device` `(browser)`, 🟢 `media` `(browser)`, 🔴 `pwa` | [wasm](../wasm/SKILL.md) |
+| AI and voice | 🟢 `agent`, 🟢 `agentcontext`, 🟢 `agenttools` (an entity seen by an agent: `For`, `Run`), 🟢 `webmcp` `(browser)` (registers the open screen's agent tools in the browser's `document.modelContext`; reader side `Available`/`Run`), 🟢 `agentmemory`, 🟢 `agentworker`, 🟢 `agenteval` `(build)`, 🟢 `llm`, 🟢 `qwen`, 🟢 `lfm`, 🟢 `decoder`, 🟢 `encoder`, 🟢 `tokenizer`, 🟢 `nn`, 🟢 `weights`, 🟢 `weightsc` `(build)`, 🟢 `embed`, 🟢 `bekko`, 🟢 `vector`, 🟢 `vectordb`, 🟢 `audio`, 🟢 `phoneme`, 🟢 `stt`, 🟢 `tts`, 🔴 `retrieval` | none yet |
+| build and dev | 🟢 `app`, 🟢 `appkitc`, 🟢 `sitec`, 🟢 `gobuild`, 🟢 `devflow`, 🟢 `devtui`, 🟢 `tui`, 🟢 `devwatch`, 🟢 `devbrowser`, 🟢 `devharness`, 🟢 `devtools`, 🟢 `erd`, 🟢 `sqlmcp`, 🟢 `devskills`, 🟢 `gocheck`, 🟢 `gorun`, 🟢 `command`, 🟢 `modfind`, 🟢 `depfind`, 🟢 `git`, 🟢 `wizard`, 🟢 `markdown`, 🟢 `kvdb`, 🟢 `installer`, 🟢 `goinstall`, 🟢 `tinygo`, 🟢 `wasmbrowsertest`, 🟢 `screenshot` `(build)` | [webtyp-app](../webtyp-app/SKILL.md), [testing](../testing/SKILL.md) |
+| deploy | 🟢 `deploy`, 🟢 `goflare`, 🟢 `cloudflare`, 🟢 `github`, 🟢 `ghaction`, 🟢 `gorelease`, 🟢 `sitepub`, 🟢 `selfupdate`, 🟢 `update` `(build/server)` | [app-rest-edge](../app-rest-edge/SKILL.md), [secrets](../secrets/SKILL.md), [binary-release](../binary-release/SKILL.md) |
 | examples | 🟢 `goflare-demo`, 🟢 `website` | — |
 
 **Why each 🔴** (found in the imports of non-test code; a mark leaves when its repo is fixed):

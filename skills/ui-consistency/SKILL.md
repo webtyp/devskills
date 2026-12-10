@@ -42,7 +42,7 @@ The shared mechanism (module description, "?" button, welcome card, empty state 
 ## Colour roles
 
 - **Primary** (gradient by default, solid if the theme clears it) = brand and **actions**.
-- **Amber accent** = **selected and focused**, one value in light and dark. Never a second colour in the same indicator.
+- **Amber accent** = **selected and focused**, one value in light and dark. Never a second colour in the same indicator. (Exception: applies to backgrounds and borders; inside `countbadge`, amber indicates a notice or warning.)
 - **Picking a radio option with the pointer moves focus to the next visible field** — `form` does it by default, the module configures nothing; arrow keys still move **inside** the group (WAI-ARIA radio pattern) and never jump. So a model's field order is the reading order: declare it in the order the person fills it. STATUS (remove this line when PATIENT_DIRECTORY_USABILITY_MASTER_PLAN closes): decided (D23), not built yet.
 - **Focus** = the global 2 px amber inset ring. The label does not change colour on focus (amber text on the light card fails 1.4.3).
 - **Outline = passing state, fill = confirmed:** selected and pressed are an amber **fill**; hover is a **1 px** amber outline, focus **2 px**. A hover never paints the content.
