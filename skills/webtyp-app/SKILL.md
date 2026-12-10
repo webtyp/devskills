@@ -9,7 +9,7 @@ description: The global webtyp MCP daemon — starting it, starting a project he
 - Up to 5 projects run at once on ports `:8080`–`:8084`, each on its own port, on `127.0.0.1` only (a `-tags dev` server signs in by itself); `WEBTYP_DEV_NETWORK=1` opens it to the network to try it from a phone, without autologin there. `start_development` adds a project; `list_development` lists running projects; `stop_development` stops one (or all without argument). `project` argument selects the target for `app_info` and `app_get_logs` (omitted = project used last). Closing a client terminal (`Ctrl+C`) stops only that terminal's project; the daemon stays up until `webtyp stop`. When the binary changes on disk, the daemon snapshots running projects (`projects.json`), relaunches, and restores them.
 - STATUS (remove this line when TUI_STAGES_MASTER_PLAN closes): today each case calls `SetActiveTab` and migration runs inside BUILD. Decided: tabs in stage order WIZARD → SECRETS → DATABASE → BUILD → DEPLOY → MCP, `webtyp dev` opens the first with something pending (else BUILD), DATABASE lists leftover columns with data and asks before dropping; MCP `db_migrate_plan` / `db_drop_column`.
 - Start a project with the MCP tool `start_development` (headless). **Never run `webtyp` in a shell to start a project.**
-- **Module/library demo:** never write a hand-rolled `cmd/demo` or `web/` folder; declare `func Demo() (view.Demo, error)` in `seed/demo.go` (`//go:build wasm`) and start the repo with `start_development` — `webtyp` builds the browser main outside the repo and serves `RenderJS()` and `ArtifactSources()` automatically (see **app-modules** → «Reusable modules»).
+- **Module/library demo:** never write a hand-rolled `cmd/demo` or `web/` folder; declare `func Demo() (view.Demo, error)` in `seed/demo.go` (no tag; browser-only code it needs lives in a `frontend/` package) and start the repo with `start_development` — `webtyp` builds the browser main outside the repo and serves `RenderJS()` and `ArtifactSources()` automatically (see **app-modules** → «Reusable modules»).
 - Tools are registered once at startup and self-describe via `tools/list`; `browser_*` tools answer "not ready" until a project is active.
 - The human runs `webtyp dev` (TUI, SSE log viewer).
 
@@ -60,6 +60,19 @@ curl http://127.0.0.1:6060/mcp -H "Content-Type: application/json" -H "Authoriza
 webtyp mcp                                    # not running → start it (from a Go module dir)
 grep -A5 mcpServers ~/.claude.json            # check the IDE entry
 ```
+
+## A tool fails and `app_get_logs` says nothing — read the daemon's own log
+
+`app_get_logs` holds only the project's tabs; what the daemon itself did (start, stop, deploy check, browser) goes to
+its **MCP** tab, the one `webtyp dev` shows. Read it from the agent, never guess:
+
+```bash
+timeout 4 curl -sN http://127.0.0.1:6060/logs -H "Authorization: Bearer $(cat ~/.config/webtyp/api_key)" > logs.txt
+```
+
+`browser_*` answering «browser is not open» while the project serves: the daemon opens its browser headless for the
+agent and visible only when `webtyp dev` sends `browser_show` (`app/daemon.go` `applyBrowserTo`). A tool that stays
+unusable with only the daemon running is a defect of `app` (**bug-fix-flow**), not a step to hand to the user.
 
 ## Rebuild on save — the order is the contract
 

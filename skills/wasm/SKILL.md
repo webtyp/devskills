@@ -1,9 +1,9 @@
 ---
 name: wasm
-description: Go rules for code compiled to WASM with TinyGo — stdlib replacements (webtyp/fmt, webtyp/time, webtyp/json), no maps, goroutines and channels under asyncify. Use when writing frontend Go code.
+description: Go rules for code that runs in the browser — the page is compiled to JavaScript by goesm, only Web Workers are WebAssembly (TinyGo or Go) — stdlib replacements (webtyp/fmt, webtyp/time, webtyp/json), no maps, never wait for a callback with a channel. Use when writing frontend or Web Worker Go code.
 ---
 
-# WASM (TinyGo)
+# Go in the browser (goesm page, WebAssembly Workers)
 
 Dev daemon and MCP: **webtyp-app**.
 

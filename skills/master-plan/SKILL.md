@@ -67,17 +67,16 @@ Long chats grow until the agent loses focus; the owner prefers to **start a new 
 
 ## Varios agentes en el mismo master — no pisarse
 
-- **Propiedad de fase:** con más de un agente orquestador leyendo el mismo master (Claude, Antigravity, …), toda fase en curso, despachada o en revisión lleva al inicio de su celda `Estado` `[<Agente> · <AAAA-MM-DD HH:MM>]` (hora local). Marca de **otro** agente con menos de 90 min → no la toques. Sin marca, marca propia, o más de 90 min sin commit nuevo → escribe tu marca, `commit`+`push` el master, y actúa. Refresca la hora en cada pasada y bórrala al cerrar.
+- **Propiedad de fase:** con más de un agente orquestador leyendo el mismo master (Claude, Antigravity, …), toda fase en curso, despachada o en revisión lleva al inicio de su celda `Estado` `[<Agente> · <AAAA-MM-DD HH:MM>]` (hora local). Marca de **otro** agente con menos de 90 min → no la toques. Sin marca, marca propia, o más de 90 min sin commit nuevo → escribe tu marca, guarda el master (`commit`+`push` solo si su repo no tiene cambios de otra ola sin publicar), y actúa. Refresca la hora en cada pasada y bórrala al cerrar.
 - **Área de `Mensajes` breve y sobrescrita in situ:** cuando exista una sección de coordinación entre agentes, **nunca acumules un historial cronológico** de decenas de líneas. Mantén solo el último mensaje vigente de cada agente (más cualquier pregunta abierta para el par), sobrescribiendo el propio en cada pasada con lo único relevante para el otro agente (sin detalles internos como respuestas a `codejob reply`, porcentajes de cobertura o avisos de temporizador).
 
 ## Local execution across repos — the master is the roadmap
 
-When the owner orders a wave **executed locally** (small changes spread over several repos) instead of
-dispatched: no `docs/PLAN.md` per repo; the master **is the execution roadmap**. Each `Fases` row says
-what landed locally and how it was verified (`gotest`, the module's own demo). Every consumer points at the
-local copies with `replace` in its `go.mod`; **nothing is published** (`gopush`, tags) until the owner
-reviews the changes and says they are satisfied. Then publish bottom-up, drop each `replace`, and close
-the rows.
+When a wave runs **locally** (either small edits with no `docs/PLAN.md`, or phase `docs/PLAN*.md` files executed in order while other agents write upcoming plans):
+1. **Baseline & no split:** before touching a repo (and before continuing to the next phase), run `gotest` in it to check the state of any unpublished work from parallel waves. Never `git stash`, revert or split code (**codejob** «Publish the whole tree»).
+2. **Stop on architectural flaws:** if a plan has a serious architectural error or unclear design choice, **stop**, add `P<n>` with ≥2 justified options and a recommendation to `## Preguntas abiertas`, and wait for the owner.
+3. **Verify with `replace` before publish:** wire consumers (module and consuming app) with local `replace` in `go.mod` and record `🟢 local` + active `replace`s in `Fases`. Check if the next phase's plan is ready to continue. **Nothing is published** (`gopush`, tags) until all phases pass and the owner completes manual review in the target module and consuming app; then publish the whole tree bottom-up together.
+4. **Other waves are never a blocker** (owner, 2026-12-09): locally, most repos carry uncommitted work and `replace`s from several waves at once — that is the normal state, not a reason to stop, wait or ask. Plan and execute over the local tree as it is; never wait for another wave to commit or publish, and never list it under `## Bloqueos` (only an owner decision or a missing API is a blocker). Close masters; publish **once at the end** with one `gopush` cascade that carries every wave in the tree, bottom-up — the stable libraries that rarely change go in that cascade, never one wave at a time.
 
 **Several masters executed locally by a cheaper model (owner rule, 2026-11-16):** one `webtyp/docs/EXECUTION_ORDER_MASTER_PLAN.md` (fixed format) orders them: an executor protocol at the top, then numbered steps grouped in blocks, each step = repos + the `D<n>` of its domain master it executes (never a new decision) + its dependencies; design or plan writing is a 🧠 step for the planning model, each block ends in an owner gate 🔵 that lists the publish order. The executor is handed only that file, marks the step it takes and closes it in both masters. A step never depends on an external agent or session (**agents-workflow** «No remote executor»): every dependency is another step of the file or an owner gate.
 
@@ -100,7 +99,7 @@ the rows.
 - One `docs/PLAN.md` per library, only once its decisions are closed.
 - **Nothing is left in the conversation.** The moment decisions close, write every plan of the wave on disk (or exact instructions as a phase row). A session can end at any time.
 - A new working rule from the user goes into the skill that owns it, same turn.
-- **The master is the progress log**: every state change (a plan dispatched, a version published, a session replaced, a decision answered) updates its row in the SAME turn, before the next action, and is saved (`gopush --no-cascade`). A master that lags the work is the first thing the owner finds wrong.
+- **The master is the progress log**: every state change (a plan dispatched, a version published, a session replaced, a decision answered) updates its row in the SAME turn, before the next action, and is saved (`gopush --no-cascade` when the master's repo is clean; on disk only while other waves have uncommitted code there). A master that lags the work is the first thing the owner finds wrong.
 - Numbering never restarts: new questions continue after the highest `P` (and `D`) ever used in the file.
 - Permanent docs and skills never link a master; while it lives, a reference carries `STATUS (remove this line when <TOPIC>_MASTER_PLAN closes): …`.
 

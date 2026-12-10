@@ -1,6 +1,6 @@
 ---
 name: langc
-description: The webtyp translation dictionary and its CLI — positional lang.json format, where dictionaries live (app config/lang.json is configuration only; texts live in each library lang.json), langc sync and its 8 AST extraction rules. Use when running langc, editing lang.json, or a key is missing or untranslated.
+description: The webtyp translation dictionary and its CLI — positional lang.json format, where dictionaries live (app config/lang.json is configuration only; texts live in each library lang.json), langc sync and its 9 AST extraction rules. Use when running langc, editing lang.json, or a key is missing or untranslated.
 ---
 
 # langc — the dictionary
@@ -35,7 +35,7 @@ Writing the text itself: **translations**.
 ## `langc sync [dir]` (`-tool` for backend CLIs)
 
 1. Walks the AST (skips `*_test.go`, vendor, hidden dirs, `tests/`, `conformance/`).
-2. In a library adds new keys as `["", …]` and keeps unused ones (dynamic keys); a key a dependency already translates without contradiction is dropped (written once, lower in the graph: **translations**). In an app writes no keys: it moves the app's translations to their library and reports `N untranslated in <languages> — <its lang.json>`.
+2. In a library adds new keys as `["", …]` and keeps unused ones (dynamic keys: a key no code names any more is deleted by hand); a key a dependency already translates without contradiction is dropped (written once, lower in the graph: **translations**). In an app writes no keys: it moves the app's translations to their library and reports `N untranslated in <languages> — <its lang.json>`. Every report then names each key and where to translate it: the dependency that holds it (`"entity" translate it in webtyp.com/externalcalls`) or this `lang.json`.
 3. Scope: the app's packages and every package they import from the client **or** server build; a module reached only from a file in neither build (`config/deploy.go`, tag `deploy`) is a tool and is not scanned. Keys are read only from the browser build: `GOOS=js GOARCH=wasm -tags browser`, as `app` compiles it — a `!browser` file is server code.
 4. Sorts keys; reports each diagnostic once (again only when it changes), under the `LANG` label in the dev TUI. One log call per severity: its label prints once.
 5. Checks reuse: flags keys sharing a leading or trailing run of 2+ words, after dropping connectors (`and`, `for`, `of`…) on the edge where they diverge — `and column` or `required for` is never flagged. The warning names the call to write (`fmt.Err("<run>", rest)`) or the key that already exists. Reuse warnings are defects; the usual fix is not a smaller key but **data**: a statement, type, field or code name in the varying part is a variable, never a key (`fmt.Err(errNameMissing, stmtDropColumn)`).
@@ -48,7 +48,7 @@ Then fill the empty values and run `gotest`.
 
 **Don't translate a key into itself to satisfy the sync.** `fmt.Err("int", "invalid")` word-by-word has no good Spanish reading (`"int"` isn't prose — it has no natural translation, so the lazy fix is `"int": ["int"]`, a no-op entry that looks done but says nothing). Reword the *source* call into one phrase instead — `fmt.Err("not a valid integer")` → `"no es un número entero válido"` — so every language gets a real sentence. A dictionary entry whose value equals its key is a sign the extraction is scooping up a non-prose token (a type name, a literal code); fix the call site, not the dictionary.
 
-## The 8 extraction rules
+## The 9 extraction rules
 
 1. `lang.Translate("…")`, `lang.Text("…")`
 2. `fmt.Err("…")` and `model.{Invalid,NotFound,Conflict}` constants or conversions
@@ -58,5 +58,6 @@ Then fill the empty values and run `gotest`.
 6. `model.Field` `Help`
 7. Composite literals assigning a `lang.Text` field — a literal or a named string constant (`Help: descMap`), including fields of a **dependency's** type (`view.Screen{Help: …}`): a library run alone still learns its dependencies' types
 8. Literals returned by a function whose sole return type is `lang.Text`
+9. Constants and variables declared with type `lang.Text` (`const descPosts lang.Text = "…"`), wherever they go next — a function argument such as `view.WithDescription(descPosts)` included. STATUS (remove this line when FICHA_CLINICA_DOCUMENTOS_MASTER_PLAN closes): `lang` local, not published.
 
 `webtyp.com/lang` must never import `langc` (it compiles to WASM).

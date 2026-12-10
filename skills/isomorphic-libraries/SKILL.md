@@ -1,6 +1,6 @@
 ---
 name: isomorphic-libraries
-description: What a webtyp library is — isomorphic by default (the same code runs in the browser over indexdb and on the server over SQL), what must stay out of it (server transports, generator/validator tooling), how kit packages like appkit separate front and back with build tags, and `tests/go.mod` for heavy test dependencies. Use before judging a package "server-only", before adding an import to a library, when a library test needs httpd, or when placing code in model/router/crud/appkit.
+description: What a webtyp library is — isomorphic by default (the same code runs in the browser over indexdb and on the server over SQL), what must stay out of it (server transports, generator/validator tooling), how kit packages like appkit separate front and back by package (root, backend/, frontend/ — never build tags), and `tests/go.mod` for heavy test dependencies. Use before judging a package "server-only", before adding an import to a library, when a library test needs httpd, or when placing code in model/router/crud/appkit.
 ---
 
 # Isomorphic libraries

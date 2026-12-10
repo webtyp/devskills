@@ -23,7 +23,7 @@ Jules closed its service and `codejob` has no agent configured: **nothing is dis
 
 ## Wrong content in a plan or doc — fix it at once
 
-Stale vocabulary, a wrong signature or a contradicted rule found in any `PLAN.md`, master or doc is corrected **in the same turn**, never parked waiting for the owner's approval or for another repo to publish: it gets forgotten. Approval is for design choices, not for correcting errors.
+Stale vocabulary, a wrong signature or a contradicted rule found in any `PLAN.md`, master or doc is corrected **in the same turn**, never parked waiting for the owner's approval or for another repo to publish: it gets forgotten. Approval is for design choices, not for correcting errors. Conversely, if executing a plan reveals a **serious architectural flaw or unclear design choice**, **stop**, add `P<n>` with ≥2 justified options and a recommendation in the master plan (**master-plan**), and wait for the owner.
 
 ## Cheap executors — slice for them
 
@@ -67,8 +67,9 @@ New work for a repo whose `docs/PLAN.md` exists:
 
 When the user decides a plan runs locally instead of via `codejob`:
 
-1. Rename `docs/PLAN.md` → `docs/LAST_PLAN_EXECUTED.md` at that moment.
-2. Execute with it as the spec; commit it with the code via `gopush`.
+1. If the wave uses `docs/PLAN_<TOPIC>.md` because another wave owns `docs/PLAN.md`, leave `docs/PLAN.md` untouched and archive/remove only `docs/PLAN_<TOPIC>.md` when done; otherwise rename `docs/PLAN.md` → `docs/LAST_PLAN_EXECUTED.md` at start.
+2. Before modifying a repo with unpublished changes from other waves, run `gotest` to check its baseline state; never `git stash` or split code (**codejob** «Publish the whole tree»). That work is never a blocker (**master-plan** «Local execution» 4).
+3. Execute with `replace` in consumer `go.mod`s; hold `gopush` until the whole wave passes `gotest` and the owner manually checks compilation/UI in the target module and consuming app, then publish the whole tree together.
 3. Next local execution overwrites it (never `_2` variants; git keeps history).
 4. Other docs may point to it only as "the most recent locally executed plan", never to its sections.
 5. **Code is written in the target repo, never outside it.** No prototype in a scratch dir, no copy of a module "to try the design first": create the repo first (`gonew`) and write there. Code that already works is the implementation — copy it in, do not turn it into a plan.

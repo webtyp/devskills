@@ -64,5 +64,5 @@ image that does not span the full width. Other methods: `Srcset`, `Class`,
 > is too heavy for TinyGo.
 
 Sibling packages, none imported directly by a view: `image/min` (backend WebP
-pipeline), `image/browser` (client-side compression before upload,
-`//go:build wasm`), `image/favicon` (logo → icon set; `sitec` runs it on `docs/logo/logo.png`, see **project-layout**).
+pipeline), `image/browser` (client-side compression before upload;
+browser-only, imported only by browser code), `image/favicon` (logo → icon set; `sitec` runs it on `docs/logo/logo.png`, see **project-layout**).

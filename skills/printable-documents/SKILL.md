@@ -40,7 +40,10 @@ flowchart TD
 - A module declares **what** to print (`document.Doc`) and **what its domain needs** (`document.FixedCopy` or `document.PrintOnly`, plus `document.Paper`), never the engine name; it never imports `pdf` or `printhtml`.
 - Each screen obtains its renderer at startup via `d.Documents.Require(keeps, paper)`: if the app forgot a matching engine in `Browser.DocumentEngines`, `appkit/browser` refuses to start.
 - Every new engine must pass `document/conformance.Run` (**api-harness**).
-- Document attachments (logo, photos) go in OPFS `document.AttachmentsFolder`, referenced by path — never embedded as bytes in JSON.
+- Pictures a document draws (photos, the logo) travel with it in `Doc.Files` (`document.DocFile{Path, Data}`); the engine stores them before drawing and the blocks reference them by `Path`. The page never writes OPFS.
+- The clinic's design (logo, unit, footer) is the app's `document.Letterhead`, given once to `document.NewCatalog` (`appkit/browser.Browser.Letterhead`, `view.Demo.Letterhead`): it fills what the document leaves empty; a module never knows it.
+- A record that prints a document implements `view.PrintableRecord` (`DocumentName()`, `Document(parent, photos)`; `parent` nil for the record on screen itself, the parent for a one-row child); one document per record, a document needing other data is a child entity of its own. `crudview` shows one tile per document beside the record's files and redraws it while it is edited (`Config.Documents` = `BrowserDeps.Documents`).
+- The browser engine `pdf/frontend` starts `/pdf.worker.js`: `sitec` builds it in every app whose build reaches any package of the `webtyp.com/pdf` module.
 
 ## Open defects (each leaves when fixed)
 

@@ -36,8 +36,8 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 Each module is named once in `App.Modules` (its `Definition`, skill **module-layout**) and given its two parts by the
 app: how it is built (`Backend.Modules`) and its screens (`Browser.Modules`), both found by `Definition.Name`; appkit fails at
 start naming a module that lacks one. How people enter is one line, `App.SignIn` — appkit builds the sign-in itself. No `config/auth.go`,
-`config/html.go`, `config/routes.go`, `modules/` registry or hand-written migrate command. A tagless file references
-only what exists under every tag: what belongs to one binary goes in a tagged file and its pair. Server-only
+`config/html.go`, `config/routes.go`, `modules/` registry or hand-written migrate command. What belongs to one binary goes in a
+`backend/` or `frontend/` package that only that binary's main imports, never in a tagged file and its pair. Server-only
 migrations list lives in `config/migrations.go`.
 
 STATUS (remove this line when MVP_DEPLOYMENT_ROADMAP closes): an app never commits a `compose.yaml` or `Dockerfile`; for a self-hosted server the target `selfupdate.Server` of `webtyp/selfupdate` generates the compose on the server from `config/deploy.go`. The entry point folder under `web/` determines the deployment target: `web/edge/` → Worker (`goflare.Worker`, `github.Actions`); `web/server/` only → Server (`selfupdate.Server`, `gorelease.Local`).

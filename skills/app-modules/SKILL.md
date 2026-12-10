@@ -39,7 +39,7 @@ The app writes **no** `modules/<m>/`; it imports `<m>/ui` from its registry. The
 
 Modules never import each other (skill **module-layout**): each one is autonomous and talks to another only through a narrow interface it declares; a screen mixing modules lives in the app, which wires those interfaces. A module calls another's interface only inside an operation, never in `New`, so the build order never couples them; when two modules need each other, the app hands one a small adapter that finds the other at call time (`backend.FindBuiltModule`). When modules wire each other, `modules/server.go` returns a typed struct with `Operations() []router.OperationModule`.
 
-**A printable document is described, never drawn, by the module** (owner, 2026-12-08): the module never imports a print engine (`webtyp/pdf`, an HTML/SVG engine); the app injects the engines and the printer is set up once per machine (driver paper size, no margins) whatever the engine. STATUS (remove this line when PRINTABLE_DOCUMENTS_MASTER_PLAN closes): how a document is declared and who picks the engine are open (P1–P3).
+**A printable document is described, never drawn, by the module** (owner, 2026-12-08): the module never imports a print engine (`webtyp/pdf`, an HTML/SVG engine); the app injects the engines and the printer is set up once per machine (driver paper size, no margins) whatever the engine. The module declares it with `view.PrintableRecord` on the record and the app's engines draw it (skill **printable-documents**); the demo's engines are `seed.Demo.DocumentEngines`, the demo standing in for the app.
 
 ## Webhooks and provider returns — never trust the request
 
