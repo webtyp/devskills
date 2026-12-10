@@ -52,7 +52,7 @@ Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(s
 | base | 🟢 `fmt`, 🟢 `time`, 🟢 `calendar`, 🟢 `context`, 🟢 `filepath`, 🟢 `crypto`, 🟢 `unixid`, 🟢 `msgtype`, 🟢 `color`, 🟢 `font` | [wasm](../wasm/SKILL.md) |
 | codec | 🟢 `json`, 🟢 `escape`, 🟢 `base64`, 🔴 `binary` | [wasm](../wasm/SKILL.md) |
 | texts | 🔴 `lang` | [translations](../translations/SKILL.md), [langc](../langc/SKILL.md) |
-| configuration | 🟢 `env` `(server)`, 🟢 `keyring` `(server)`, 🟢 `dbus` `(server)` | [secrets](../secrets/SKILL.md) |
+| configuration | 🟢 `env` `(server)`, 🟢 `keyring` `(server)`, 🟢 `dbus` `(server)`, 🟢 `appsecrets` `(server)` | [secrets](../secrets/SKILL.md) |
 | model and definitions | 🟢 `model`, 🟢 `input`, 🟢 `definitioncheck` `(build)`, 🟢 `definitionc` `(build)` (`input` holds the field kinds of a definition, not screens; `definitionc` is the generator) | [form-codegen](../form-codegen/SKILL.md) |
 | operations | 🟢 `crud` | [crud-module-migration](../crud-module-migration/SKILL.md) |
 | database | 🟢 `storage`, 🟢 `orm`, 🟢 `ddl`, 🟢 `migrate` `(server)`, 🟢 `sqlt` `(server)`, 🟢 `sqlite` `(server)`, 🟢 `postgres` `(server)`, 🟢 `indexdb` `(browser)`, 🟢 `changelog`, 🟢 `columncipher`, 🟢 `dataimport` `(server)` | [isomorphic-libraries](../isomorphic-libraries/SKILL.md) |
