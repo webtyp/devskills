@@ -11,14 +11,15 @@ Plan content: **plan-authoring**. Dispatch, frontmatter, publish: **codejob**. R
 
 Jules closed its service and `codejob` has no agent configured: **nothing is dispatched**. Until the owner says otherwise:
 
-- Every plan executes **locally** (**Local execution** below; a multi-repo wave through the master's execution order: **master-plan**), by the planning agent or the cheaper local model. Slicing into exact stages still applies (**Cheap executors**).
+- Every plan executes **locally** (**Local execution** below; a multi-repo wave through the master's execution order: **master-plan**), by **another, cheaper model** the owner runs — never by the planning agent (below). Slicing into exact stages still applies (**Cheap executors**).
 - A plan whose frontmatter says `STATUS: dispatch|running|reviewing` and has **no open PR** is not running: delete its `STATUS`, `SESSION` and `ROUND` lines the moment you see it; it is a pending local plan.
 - A plan with an **open PR** left by a dead session: review it locally (**plan-review**), finish on the PR branch, `codejob close` (pull and close need no agent).
+- **Hand-off through `EXECUTION_ORDER_MASTER_PLAN.md`, no owner in between** (owner, 2026-12-15): the planner writes new steps `⬜` there (its own steps 🧠), then sets a 5-min timer and re-reads the file and the masters it names: finished → plan the next steps; not finished → another 5 min. The executor, with no free step left, writes its line in «Mensajes», sets a 2-min timer and re-reads. A wrong plan is fixed by the planner and its step goes back to `⬜`.
 - **Never make a step wait for an external agent** («when the session closes», «after the PR arrives»): that wait never ends. Two local plans on one repo just run one after the other.
 
 ## Role of the planning agent
 
-- Edits `.md` files, and code only when **Plan or direct edit** (cost rule) says it is cheaper than a plan.
+- **Plans and directs; never executes code** (owner, 2026-12-15: «solo debes planear y dirigir; otro modelo ejecuta, tú eres demasiado costoso»). It reads code, verifies, decides, and writes `.md` only: masters, `docs/PLAN*.md`, skills, docs. Every code change — even one line — goes to the executor as a plan or as an exact row in the master, and the turn ends by handing the owner the executor's prompt. Never offer to execute it yourself.
 - Never renames, moves or deletes `docs/PLAN.md` — `codejob` owns its lifecycle (sole exception: local execution, below).
 
 ## Wrong content in a plan or doc — fix it at once
@@ -34,10 +35,10 @@ The `codejob` executors are cheap and not very capable: they do mechanical work 
 ## Plan or direct edit
 
 - Documentation (`.md`) → edit directly.
-- Go code that passes the cost rule below → `docs/PLAN.md` at the module root (next to `go.mod`), reviewed by the user before dispatch; the rest is edited locally.
+- Go code → `docs/PLAN.md` at the module root (next to `go.mod`), reviewed by the user before dispatch. A change of a few lines needs no plan file: an exact row in the master (file, old → new, verification command) is enough for the executor.
 - **Architecture plans are always reviewed by the owner before dispatch.** Dispatch only a plan whose master row carries 🔵 (**master-plan** → «Owner review mark»); show the owner the first plan without 🔵, in the master's review order, and wait.
 - Public API change → the plan carries a `## Design gate` with the five answers of **api-design**; without it, do not dispatch.
-- **Cost rule (the goal is maximum efficiency in tokens and productivity): never spend more writing a plan than doing the work.** Estimate before writing: plan (written code and examples) + dispatch + review versus the change itself. If the plan would take about as long to write as the change takes to do, **do it locally**: edit, `gotest`, `gopush` (**codejob** «gopush and local `replace`»). Minor changes get NO plan: a type or constant swap, a version bump, a rename across consumers, a few lines in a few repos. Measured 2026-11-10: the D61 consumers (`outbox`, `goflare`, `sse`, 1–3 changed lines each) came back in minutes, and each plan took twice as long to write as the fix would have taken.
+- **Cost rule (the goal is maximum efficiency in tokens and productivity): never spend more writing a plan than doing the work.** Estimate before writing: plan (written code and examples) + dispatch + review versus the change itself. If the plan would take about as long to write as the change takes to do, write it as one exact master row for the executor instead of a plan file. Minor changes get NO plan file: a type or constant swap, a version bump, a rename across consumers, a few lines in a few repos. Measured 2026-11-10: the D61 consumers (`outbox`, `goflare`, `sse`, 1–3 changed lines each) came back in minutes, and each plan took twice as long to write as the fix would have taken.
 - **A plan pays only when the work is big or independent:** a module migration or any change that needs more than about an hour of local work, several large pieces that can run in parallel, or a design the owner must review first (🔵). Everything else: local. A change that blocks an active dispatch loop also lands locally at once.
 
 ## Q&A first

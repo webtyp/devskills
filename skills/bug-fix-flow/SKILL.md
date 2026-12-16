@@ -31,7 +31,7 @@ Then **sweep**: grep both trees (`~/Dev/Project/webtyp`, `~/Dev/Project/veltylab
 
 ## 3. Fix — by size
 
-**One file:** fix now → `gotest` green → `replace` in the affected app's `go.mod` (**codejob** «gopush and local `replace`») → rebuild, run its tests, verify live if tooling exists → only then `gopush 'msg'` (its cascade drops the `replace` and bumps the app). Never publish to test a fix. No plan.
+**One file:** an exact master row for the executor (the planning agent never edits code: **agents-workflow** «Role»), which does: fix → `gotest` green → `replace` in the affected app's `go.mod` (**codejob** «gopush and local `replace`») → rebuild, run its tests, verify live if tooling exists → only then `gopush 'msg'` (its cascade drops the `replace` and bumps the app). Never publish to test a fix. No plan.
 
 **More than one file, a design decision, or public API** (step 2 usually is): do not touch code. Write `docs/PLAN.md` (**agents-workflow**, **plan-authoring**, **api-design** gate) with the failing test and the step-2 guard as acceptance criteria, then `codejob dispatch` immediately — a traced bug with a ready plan is the trigger. Move on to the next bug while it runs.
 

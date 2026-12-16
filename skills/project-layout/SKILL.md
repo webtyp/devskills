@@ -9,24 +9,23 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 
 ```text
 /
-├── config/                    // the composition root: App (shared), services (backend), screens (browser)
+├── config/                    // the composition root: App and Browser (shared), backend (server/Worker)
 │   ├── app.go                 // no tag: var App = appkit.App{Name, TenantID, Timezone, Countries, SignIn, Modules, Log, OpenToAgents} — the modules once, in build order; OpenToAgents = what an AI agent may use
+│   ├── browser.go             // var Browser = browser.Browser{Caller, NewIDs, Modules} — each module's screens
 │   ├── buildassets/css.go       // RootCSS() global theme (package function sitec runs while building)
 │   ├── deploy.go              // deploy: deploy.Plan, read by AST, linked by no binary
 │   ├── pwa.go                 // PWA() manifest config
 │   ├── lang.json              // the app dictionary (skill langc)
-│   ├── services/              // package services (server and Worker; never imported by web/browser)
-│   │   ├── backend.go         // var Backend = backend.Backend{Events, API, Agents, Public, Routes, Modules}
-│   │   ├── server.go          // var Server = backend.Server{Database, NewIDs}
-│   │   ├── migrations.go      // GENERATED: var Schema = ddl.Schema{...} in App.Modules order
-│   │   └── removed.go         // GENERATED: var Removed = []ddl.Removed{} (written once; edited by webtyp dev)
-│   └── screens/               // package screens (browser only; never imported by web/server)
-│       └── browser.go         // var Browser = browser.Browser{Caller, NewIDs, Modules} — each module's screens
+│   └── backend/               // package backend (server and Worker; never imported by web/browser)
+│       ├── backend.go         // var Backend = backend.Backend{Events, API, Agents, Public, Routes, Modules}
+│       ├── server.go          // var Server = backend.Server{Database, NewIDs}
+│       ├── migrations.go      // GENERATED: var Schema = ddl.Schema{...} in App.Modules order
+│       └── removed.go         // GENERATED: var Removed = []ddl.Removed{} (written once; edited by webtyp dev)
 ├── docs/logo/logo.png         // the app's icon: square, ≥512 px (optional logo.svg beside it); sitec derives the whole icon set in memory — nothing to declare, nothing generated
-├── migrate/main.go            // GENERATED: migrate.App(services.Server.Database, log.Println, services.Schema) (runs with go run ./migrate)
+├── migrate/main.go            // GENERATED: migrate.App(appbackend.Server.Database, log.Println, appbackend.Schema) (runs with go run ./migrate)
 ├── tests/                     // EVERY test of the repo
 ├── web/                       // the only output folder: no .build/, no edge/ at the root
-│   ├── browser/main.go        // GENERATED: browser.Run(config.App, screens.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm); + webmcp when App.OpenToAgents
+│   ├── browser/main.go        // GENERATED: browser.Run(config.App, config.Browser, layoutapp.New(devtools.Menu())) → web/public/script.js (goesm); + webmcp when App.OpenToAgents
 │   ├── workers/<name>/main.go // optional lazy TinyGo WASM compute Worker → /<name>.wasm + /<name>.worker.js (e.g. pdf.wasm)
 │   ├── server/main.go         // GENERATED (skill app-server-main): backend.Build + httpd.New + built.Mount → web/server/server
 │   ├── edge/main.go           // optional Worker → web/edge/app.js (goesm) + web/edge/edge.js; goflare looks ONLY here (an edge/main.go at the root is never built: iam deployed nothing for days, 2026-11-30)
@@ -35,7 +34,7 @@ Module files: **app-modules**. Generated server main: **app-server-main**. REST 
 
 Each module is named once in `App.Modules` (its `Definition`, skill **module-layout**) and given its two parts by the
 app: how it is built (`Backend.Modules`) and its screens (`Browser.Modules`), both found by `Definition.Name`; appkit fails at
-start naming a module that lacks one. How people enter is one line on each side: `Backend.SignIn` (server modes, `config/services/backend.go`) and `Browser.SignIn` (entry screens) — appkit builds the sign-in itself. No `config/auth.go`,
+start naming a module that lacks one. How people enter is one line on each side: `Backend.SignIn` (server modes, `config/backend/backend.go`) and `Browser.SignIn` (entry screens) — appkit builds the sign-in itself. No `config/auth.go`,
 `config/html.go`, `config/routes.go`, `modules/` registry or hand-written migrate command. What belongs to one binary goes in a
 `backend/` or `frontend/` package that only that binary's main imports, never in a tagged file and its pair. Server-only
 migrations list lives in `config/migrations.go`.

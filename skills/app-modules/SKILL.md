@@ -9,19 +9,20 @@ Directory around them and the package split: **project-layout**.
 
 ## A module is typed — never `[]any`
 
-In an app using `appkit`, each module's backend is built in `config/services/backend.go` (`backend.Module`) and its screens are wired in `config/screens/browser.go` (`browser.Module`). There is no `modules/server.go`/`modules/browser.go` registry and no `server.go`/`browser.go` pair with `browser`/`!browser` tags.
+In an app using `appkit`, each module's backend is built in `config/backend/backend.go` (`backend.Module`) and its screens are wired in `config/browser.go` (`browser.Module`). There is no `modules/server.go`/`modules/browser.go` registry and no `server.go`/`browser.go` pair with `browser`/`!browser` tags.
 
 A screen is **data** (`view.Screen`): a leaf has `Presenter` + `Permission`, a group has `Children` + `Help` and no permission. The app draws them with `layout/app.BuildMenu`, which runs `Screen.Validate` and returns its `error` — never a silently missing screen.
 
 | File | Tag | Why |
 |---|---|---|
-| `<m>.go`, `ui/*.go` | none | imported only by `config/services` (backend) or `config/screens` (ui) |
+| `<m>.go`, `ui/*.go` | none | imported only by `config/backend` (backend) or `config` (ui) |
 | `ui/buildassets/svg.go`, `ui/buildassets/css.go` | none | package functions `sitec` runs while building; `sitec` refuses a page or edge module that reaches a `buildassets` package |
 
 ## Rules
 
 - The whole view is built in `ui/` (never in the module root).
 - **Lazy:** never fetch in `Init()`; load in `Activate()`, called by the chassis when the screen becomes active (`layout/app` wires it).
+- Un módulo nunca arranca temporizadores ni goroutines para trabajo periódico: lo declara como `schedule.Task` (`Tasks()` en el servidor, `browser.Module.Tasks` en el navegador) y lo corre appkit.
 - A screen that is not a list (wizard, chat) is a `view.Screen.Component` leaf (+ `Help`) — never flatten it into a list. Its component may be built with `layout/chatview`, `layout/crudview` or `layout/twocolumns`: that module then imports those pieces (the one accepted exception), never `layout/platformd`.
   STATUS (remove this line when ARCHITECTURE_MASTER_PLAN closes): D16 deletes this exception — a module imports only `webtyp/view` contracts (+ `components` in a bespoke screen) and the chassis picks `crudview`/`chatview`/`twocolumns`; only the app (and the daemon, for the demo) imports `layout`.
 - A list narrowed by a selector (one patient's records, one professional's services) is the module's standard presenter with `view.WithFilter(func() model.Model { … })`, the selector in `crudview.Config.Scope` and `Reload` on change (`HideSearch: true` when a search over it makes no sense; a `selectsearch` picker gets `StartOpen: true`, since choosing is the only thing to do on the empty screen) — never a hand-written presenter nor a caller wrapper that rewrites `ReadArgs.Filter`. The entity's `Search` rule applies the filter; an empty filter lists nothing when the full table is huge.

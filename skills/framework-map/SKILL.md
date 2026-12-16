@@ -57,7 +57,7 @@ Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(s
 | operations | 🟢 `crud` | [crud-module-migration](../crud-module-migration/SKILL.md) |
 | database | 🟢 `storage`, 🟢 `orm`, 🟢 `ddl`, 🟢 `migrate` `(server)`, 🟢 `sqlt` `(server)`, 🟢 `sqlite` `(server)`, 🟢 `postgres` `(server)`, 🟢 `indexdb` `(browser)`, 🟢 `changelog`, 🟢 `columncipher`, 🟢 `dataimport` `(server)` | [isomorphic-libraries](../isomorphic-libraries/SKILL.md) |
 | offline sync | 🔴 `dbsync`, 🟢 `outbox` | none yet |
-| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `notify` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
+| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `schedule`, 🟢 `notify` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
 | transport | 🟢 `router`, 🟢 `rpc`, 🟢 `mcp` `(server)`, 🟢 `fetch`, 🟢 `sse`, 🟢 `idempotency`, 🔴 `server` `(server)`, 🔴 `broker` `(server)` | [api-harness](../api-harness/SKILL.md) rules 10–11 |
 | sign-in and permissions | 🔴 `auth`, 🟢 `rbac`, 🟢 `access`, 🟢 `user`, 🟢 `webauthn`, 🟢 `jwt` | [sign-in-and-permissions](../sign-in-and-permissions/SKILL.md) |
 | screens | 🟢 `view`, 🟢 `form` `(browser)`, 🟢 `components` `(browser)`, 🟢 `widget`, 🟢 `dom` `(browser-base)`, 🟢 `html`, 🟢 `css` `(build)`, 🟢 `svg` `(build)`, 🟢 `icons` `(build)`, 🟢 `avatar` `(browser)`, 🔴 `layout` `(browser)` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
@@ -95,7 +95,8 @@ Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(s
   `crud.Store`, so `orm` imports `crud`); the import graph of a domain is drawn in that domain's skill.
 - **A skill holds what changes rarely** (pieces, responsibilities, dependency order); signatures, fields and errors live
   only in the code. A component without a skill is read from its code, and its skill is written when it is next touched.
-- **Every change to a `webtyp` package keeps the map true, in the same change** (create, edit, delete): check its row
+- **Every change to a `webtyp` package keeps the map true, in the same change** (create with `gonew`, rename, move to
+  another domain, edit, delete): check its row
   here (domain, 🟢/🔴 and why) and its domain skill (table and diagram: a new import, repo or job, a fixed 🔴). A
   domain without a skill gets one in that change, with every repo of the domain and the diagram of who imports whom.
   Unsure which domain a repo belongs to: ask the owner, never guess.

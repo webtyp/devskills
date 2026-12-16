@@ -9,7 +9,7 @@ Map of the whole framework: [framework-map](../framework-map/SKILL.md). Last lin
 
 ```mermaid
 flowchart TD
-    app[app config/screens] -->|registers DocumentEngines once| appkit[appkit/browser]
+    app[app config] -->|registers DocumentEngines once| appkit[appkit/browser]
     app --> pdffront[pdf/frontend]
     app --> printhtml
     modules[domain modules] -->|describes Doc, calls d.Documents.Require| document

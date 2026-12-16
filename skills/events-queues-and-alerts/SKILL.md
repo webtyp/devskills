@@ -1,6 +1,6 @@
 ---
 name: events-queues-and-alerts
-description: The events domain of webtyp — typed publish/subscribe (events, events/inprocess), the security event vocabulary every layer reports through (securityevent), the durable queue of calls to other systems (externalcalls), retry delays (backoff) and alerts with their delivery channels (notify) — its repos, who imports whom, each one's single job and the open defects. Use before publishing or listening to an event, reporting something suspicious, queueing a call to another system, retrying, or sending an alert.
+description: The events domain of webtyp — typed publish/subscribe (events, events/inprocess), the security event vocabulary every layer reports through (securityevent), the durable queue of calls to other systems (externalcalls), retry delays (backoff), periodic tasks (schedule) and alerts with their delivery channels (notify) — its repos, who imports whom, each one's single job and the open defects. Use before publishing or listening to an event, reporting something suspicious, queueing a call to another system, retrying, running work on a schedule, or sending an alert.
 ---
 
 # Events, queues and alerts
@@ -25,6 +25,11 @@ flowchart TD
     externalcalls --> orm[orm, ddl: its own table]
     outbox[outbox, sse, goflare, app] --> backoff
     backoff[backoff: how long to wait before the next retry] --> time
+    appkit -->|starts one Runner on the server and one in the page| schedule
+    modules[domain modules: Tasks] -.declare.-> schedule
+    schedule[schedule: cron expressions and the Runner of periodic tasks] --> orm
+    schedule --> time
+    schedule --> calendar
     inprocess[events/inprocess: the broker inside one process] --> events
     events[events: Publisher, Subscriber, Event] --> model
 ```
@@ -35,6 +40,7 @@ flowchart TD
 | `securityevent` | the one vocabulary of security events (16 `Kind`s with OWASP names and levels); `Reporter.Report` and `Listen`; never a secret |
 | `externalcalls` | a durable queue of calls to other systems: record first, call later, retry with `backoff` |
 | `backoff` | how long to wait before the next retry (doubles up to a longest delay); never sleeps |
+| `schedule` | periodic tasks: `Task{Name, When, Run}`, `Cron("0 3 * * *")` in the installation's zone, and the `Runner` that remembers each last run (table `scheduled_task`) and catches up once after a shutdown; isomorphic (server and page) |
 | `notify` | alerts (`Alert` with a `msgtype` severity), recipients and the channels that deliver them |
 
 ## Rules
@@ -43,6 +49,8 @@ flowchart TD
 - Anything suspicious is reported with `securityevent` (`Reporter.Report`), never as a printed line or a local event type.
 - A call to another system goes through `externalcalls` (record, then call), never straight from a rule.
 - A retry delay comes from `backoff`, never a hand-written loop.
+- Periodic work is a `schedule.Task` the module declares (`Tasks()` on the server, `browser.Module.Tasks` in the page) and appkit runs; a module never starts a timer, ticker or goroutine itself.
+  STATUS (remove this line when step 65 of EXECUTION_ORDER_MASTER_PLAN closes): `schedule` is being built, local only.
 - A screen that must refresh when the server changes something listens to `view.BrowserDeps.Notices` (a topic, no data) and re-reads through its caller. The server sends it with `backend.Deps.Notices.Notify(userID, topic)`: appkit mounts `sse.UserNotices` at `appkit.NoticesPath`, one channel per signed-in user, nil in a Worker or without sign-in. A module declares its own one-method `Notifier`; a change in another module reaches it through the interface it already consumes (e.g. `WatchStaffAgenda`), never by naming that module's topic.
   STATUS (remove this line when CLINICAL_AGENDA_LIVE_MASTER_PLAN closes): local with `replace`, not published.
 
