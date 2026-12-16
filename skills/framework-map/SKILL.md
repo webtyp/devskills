@@ -59,7 +59,7 @@ Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(s
 | offline sync | 🔴 `dbsync`, 🟢 `outbox` | none yet |
 | events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `schedule`, 🟢 `notify` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
 | transport | 🟢 `router`, 🟢 `rpc`, 🟢 `mcp` `(server)`, 🟢 `fetch`, 🟢 `sse`, 🟢 `idempotency`, 🔴 `server` `(server)`, 🔴 `broker` `(server)` | [api-harness](../api-harness/SKILL.md) rules 10–11 |
-| sign-in and permissions | 🔴 `auth`, 🟢 `rbac`, 🟢 `access`, 🟢 `user`, 🟢 `webauthn`, 🟢 `jwt` | [sign-in-and-permissions](../sign-in-and-permissions/SKILL.md) |
+| sign-in and permissions | 🔴 `auth`, 🟢 `rbac`, 🟢 `access`, 🟢 `user`, 🟢 `webauthn`, 🟢 `jwt` | [sign-in-and-permissions](../sign-in-and-permissions/SKILL.md), [security-audit-flow](../security-audit-flow/SKILL.md) |
 | screens | 🟢 `view`, 🟢 `form` `(browser)`, 🟢 `components` `(browser)`, 🟢 `widget`, 🟢 `dom` `(browser-base)`, 🟢 `html`, 🟢 `css` `(build)`, 🟢 `svg` `(build)`, 🟢 `icons` `(build)`, 🟢 `avatar` `(browser)`, 🔴 `layout` `(browser)` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
 | app | 🟢 `appkit`, 🟢 `preferences` (a person's or a device's choices: theme, language, pinned menu; `preferences/mine` keeps the person's on the server, built by `appkit` in any app with a sign-in), each app's `config/` | [project-layout](../project-layout/SKILL.md), [app-server-main](../app-server-main/SKILL.md) |
 | domain values | 🟢 `money`, 🟢 `stock`, 🟢 `network`, 🟢 `country` | [module-layout](../module-layout/SKILL.md) |
