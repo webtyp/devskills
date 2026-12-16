@@ -13,6 +13,7 @@ Applies once the root cause is **traced** to a shared library. A bug in the app'
 - Real stack, fake only at the edge (`httptest.NewServer` + real client; `orm.New(mem.New())`; a real codec, never a fake writer). A synthetic shortcut that passes with the bug present proves nothing.
 - UI bugs: try a stdlib test with a fake `Presenter` before a `_wasm_test.go`.
 - `gotest` must fail **with the traced symptom**, and the full suite must be otherwise green.
+- **Security vulnerabilities:** the mandatory failing test is a pentest story `S-<AREA>-<NN>` in `apptest` (or the owning module), so the gap stays recorded and can never reopen.
 
 ## 2. Name the hole — why could this be written at all?
 

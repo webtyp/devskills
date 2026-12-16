@@ -57,6 +57,12 @@ Ask before writing one: **"does it fail when the product is broken, and only the
   `gotest` checks it (step «tests index»). The exact format, which a plan for a new repo must spell out because there are no rows to copy:
   `# Tests`, a blank line, `| Test | Rule |`, `|---|---|`, then one row per test, `| [TestArea_Rule](../tests/area_test.go) | Area Rule |` (Rule = the name without `Test`, underscore as one space).
 
+### Pentest stories (`S-<AREA>-<NN>`)
+
+- **Pentest stories (`S-<AREA>-<NN>`):** framework-wide security attacks live in `webtyp/apptest` (`PentestStories`, `RunPentest`), and app-specific ones in `tests/pentest_test.go` (`//go:build pentest`).
+- **Pre-production gate:** run `gotest -pentest` (`//go:build pentest` + `govulncheck ./...`) as a mandatory gate before every production release.
+- **Indexed in `docs/TESTS.md`:** under `## Pentesting (S-*)` (`Id · Vector/Brecha · Historia · Estado` with `🟢`/`🔴`).
+
 ## Running and placing tests
 
 - **Testing Runner (`gotest`):** For Go tests, ALWAYS use the globally installed `gotest` CLI command. **DO NOT** use `go test` directly, and **DO NOT** invoke it via `go run webtyp.com/devflow/cmd/gotest`. Simply type `gotest` (no arguments) for the full suite, or `gotest -run TestName`. It automatically handles `-vet`, `style`, `-race`, `-cover`, WASM/browser tests (sharing one headless Chrome via `devbrowser.AcquireHeadless`), E2E stories (when `//go:build stories` exists; `-no-stories` to skip), cross-process resource queueing (`webtyp/device`), and README badges. Both `-flag` and `--flag` are accepted.
