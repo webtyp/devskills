@@ -40,7 +40,8 @@ A screen must be usable by someone who was never told how it works: no external 
 ## Colour roles
 
 - **Primary** (gradient by default, solid if the theme clears it) = brand and **actions**.
-- **Amber accent** = **selected and focused**, one value in light and dark. Never a second colour in the same indicator. (Exception: applies to backgrounds and borders; inside `countbadge`, amber indicates a notice or warning.)
+- **Amber accent** = **selected and focused**, one value in light and dark. Never a second colour in the same indicator. (Exception: applies to backgrounds and borders; inside `countbadge` and `statusbutton`, amber indicates a notice or warning. `countbadge` hides automatically when its count is empty; header status uses a single `statusbutton` pill with a leading dot and inline count.)
+- **Tooltips (`title`) add context, never repeat the label:** a native tooltip must explain what happens, what action is available, or show detail that does not fit on the control; if it would match the visible label, omit `title` (keep `aria-label` for screen readers).
 - **Picking a radio option with the pointer moves focus to the next visible field** — `form` does it by default, the module configures nothing; arrow keys still move **inside** the group (WAI-ARIA radio pattern) and never jump. So a model's field order is the reading order: declare it in the order the person fills it. STATUS (remove this line when PATIENT_DIRECTORY_USABILITY_MASTER_PLAN closes): decided (D23), not built yet.
 - **Focus** = the global 2 px amber inset ring. The label does not change colour on focus (amber text on the light card fails 1.4.3).
 - **Outline = passing state, fill = confirmed:** selected and pressed are an amber **fill**; hover is a **1 px** amber outline, focus **2 px**. A hover never paints the content.
