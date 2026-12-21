@@ -29,7 +29,7 @@ rangeslider/
 └── README.md
 ```
 
-A component has **no `frontend/` and no `backend/`**: it has no server code, and a browser API it needs (camera, storage) is an interface it receives from the screen, which passes the browser implementation (`media/frontend`), never an import inside the component (owner, 2026-12-04). `buildassets/css.go`, `svg.go`, `js.go`, `html.go`, `image.go` are found by name (sitec reads `X/buildassets` when the page reaches `X`); any other name is invisible. No build tag in any file (**project-layout** «Sides»). No `ssr.go`, no `.css` files.
+A component has **no `frontend/` and no `backend/`**: it lives at the component root (the only side subfolder is `buildassets/`), and any browser API it uses comes from root isomorphic packages over `webtyp/js` (e.g. `webtyp/dom`, `webtyp/media`, `webtyp/gamepad`) or an interface passed by the caller — never `syscall/js` or a `*/frontend` import (`devflow/sides.go` enforces this). `buildassets/css.go`, `svg.go`, `js.go`, `html.go`, `image.go` are found by name (sitec reads `X/buildassets` when the page reaches `X`); any other name is invisible. No build tag or `*_wasm.go` suffix in any file (**project-layout** «Sides»). No `ssr.go`, no `.css` files.
 
 ## Identity — no class string by hand
 
