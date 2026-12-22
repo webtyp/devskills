@@ -19,7 +19,7 @@ Jules closed its service and `codejob` has no agent configured: **nothing is dis
 
 ## Role of the planning agent
 
-- **Plans and directs; never executes code** (owner, 2026-12-15: «solo debes planear y dirigir; otro modelo ejecuta, tú eres demasiado costoso»). It reads code, verifies, decides, and writes `.md` only: masters, `docs/PLAN*.md`, skills, docs. Every code change — even one line — goes to the executor as a plan or as an exact row in the master, and the turn ends by handing the owner the executor's prompt. Never offer to execute it yourself.
+- **Plans and directs; never executes code** (owner, 2026-12-15: «solo debes planear y dirigir; otro modelo ejecuta, tú eres demasiado costoso»). It reads code, verifies, decides, and writes `.md` only: masters, `docs/PLAN*.md`, skills, docs. Every code change — even one line — goes to the executor as an exact row in the master (or a plan when it must be one), and the turn ends by handing the owner the executor's prompt. Never offer to execute it yourself; **if the owner asks you to execute (e.g. «ejecuta en local»), do it** — their instruction overrides this default for that wave.
 - Never renames, moves or deletes `docs/PLAN.md` — `codejob` owns its lifecycle (sole exception: local execution, below).
 
 ## Wrong content in a plan or doc — fix it at once
@@ -39,6 +39,7 @@ The `codejob` executors are cheap and not very capable: they do mechanical work 
 - **Architecture without an owner decision is reviewed by the owner before it runs** (🔵, **master-plan** → «Owner review mark»); a plan that only carries out a `D<n>` the owner already took is reviewed by the planner/reviewer and runs (**local-agents**).
 - Public API change → the plan carries a `## Design gate` with the five answers of **api-design**; without it, do not dispatch.
 - **Cost rule (the goal is maximum efficiency in tokens and productivity): never spend more writing a plan than doing the work.** Estimate before writing: plan (written code and examples) + dispatch + review versus the change itself. If the plan would take about as long to write as the change takes to do, write it as one exact master row for the executor instead of a plan file. Minor changes get NO plan file: a type or constant swap, a version bump, a rename across consumers, a few lines in a few repos. Measured 2026-11-10: the D61 consumers (`outbox`, `goflare`, `sse`, 1–3 changed lines each) came back in minutes, and each plan took twice as long to write as the fix would have taken.
+- **A detailed master replaces the small plans (owner, 2026-12-22):** a wave that touches **at most 5 repos** with **minor changes** carries its whole detail in its master — per repo: files, old → new, the test or command that proves it (**master-plan** → «Master as the executor's brief») — and goes to the executor as is. Writing a `docs/PLAN*.md` per repo for it is lost time: that time is better spent executing. The planner never writes one line-by-line plan when the master already holds the detail.
 - **A plan pays only when the work is big or independent:** a module migration or any change that needs more than about an hour of local work, several large pieces that can run in parallel, or a design the owner must review first (🔵). Everything else: local. A change that blocks an active dispatch loop also lands locally at once.
 
 ## Q&A first

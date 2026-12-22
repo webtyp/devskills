@@ -80,6 +80,10 @@ When a wave runs **locally** (either small edits with no `docs/PLAN.md`, or phas
 
 **Several masters executed locally by cheaper models (owner rule, 2026-11-16):** one `webtyp/docs/EXECUTION_ORDER_MASTER_PLAN.md` (fixed format plus a `## Agentes` table) orders them: numbered steps grouped in blocks, each step = repos + the `D<n>` of its domain master it executes (never a new decision) + its dependencies; plan writing is a 🧠 step of the planner, each block ends in an owner gate 🔵 that lists the publish order. Who works on it and how (planner/reviewer, executors AA11, BB22…, timers, review): skill **local-agents**. A step never depends on an external agent or session (**agents-workflow** «No remote executor»).
 
+## Master as the executor's brief (owner rule, 2026-12-22)
+
+A wave of **≤ 5 repos** whose changes are minor is detailed **in the master itself**, not in per-repo `docs/PLAN.md` files: the executor agent (specialised in execution) receives the master and runs it. Write one block per repo, under `## Fases`' row or a `### <repo>` heading: files to touch, old → new (exact names and signatures, never prose), the test to add, the command that proves it (`gotest`, live check). The planner stops once an executor could act without asking; it does not write plans line by line. Bigger waves (> 5 repos, or a module migration, or work over an hour per repo) keep **plan-authoring**. The 200-line limit still holds: detail that outgrows it is a sign the wave is not «minor».
+
 ## What never goes in a master
 
 - **Conversation history**: answers to the agent (`codejob reply`), review diaries, "what was tried", timestamps of notices, the user's raw answers. A reply sent to a running agent is recorded **in that repo's `docs/PLAN.md`** (section `## Additions`), which dies with the plan.

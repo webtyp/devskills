@@ -58,6 +58,11 @@ A component never decides to unmount itself or to skip rendering when off screen
 
 Screens and steps inside a screen are mounted only while current: `layout.NewDeck` for the screens that slide (`platformd`), `layout.NewStepDeck` for the steps of a screen; never a hand-written `dom.Show` per step. On return, `dom` runs `Init` again, then `Render`, so every `Init` must be repeatable: long-lived subscriptions go in the constructor, timers stop in `ctx.OnCleanup`. STATUS (remove this line when RENDER_RESOURCES_MASTER_PLAN closes): `layout.Deck` is local, not published.
 
+## Test driver — `components/drive/<name>`
+
+A component the user acts on (it has an `On…` handler) ships its driver in the same change: `components/drive/<name>/`, a package named like the component (module `webtyp.com/components/drive`, so `components` never depends on a browser). `Drive(ses, …)` finds it the way a person does (a selector by its placeholder, a menu by its row) and its methods are what a person does with it (`Choose`, `Pick`, `Draw`, `Search`) and checks (`ExpectOption`, `ExpectBand`). A change to how the component opens, focuses or lays out its parts updates the driver in the same change, never a story. `TestInteractiveComponentsShipADriver` fails for an interactive component with no driver; `pendingDrivers` only shrinks.
+
 ## Tests
 
 Only behaviour (keyboard, selection, events, ARIA contract) — never the look (**testing** → «What deserves a test»). The stylesheet is validated by the conformance registration above, not by a per-component test.
+- **`rowmenu` is the one ⋮ of a row** (owner, 2026-12-22): never build a per-row menu inside a component; take `rowmenu.RowMenu`, give it the module's `Choice`/`Items` and the base callbacks, and place it beside the row's content, not inside a button.

@@ -147,3 +147,4 @@ default theme). A component or widget only **consumes** tokens. A third-party
 - **components** — where `css.go` sits in a component
 - **api-design** — the gate for adding a `style` Option or a `widget.Part`
 - **ui-consistency** — which colours and layouts a stylesheet may express (colour roles, form layout)
+- **Text that must not grow its box:** `Truncate()` (one line, «…», `min-width: 0`) on the part; `OneLine()` only keeps a Row's children from wrapping. Put the full text in `title`.

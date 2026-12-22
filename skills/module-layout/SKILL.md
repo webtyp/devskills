@@ -69,7 +69,7 @@ fields: `model.UnixTime()` / `model.NanoTime()`, never `model.Int()` for an inst
 
 ## Adding an entity or an operation
 
-1. Definition in `definition.go` → `definitionc` → format, restore `go.mod`, tidy.
+1. Definition in `definition.go` → `definitionc` → format, restore `go.mod`, tidy. **A stored entity (a table) holds flat values only**: no `model.Struct`/`model.StructSlice` field (`definitioncheck` refuses it; Postgres cannot store it, while the in-memory tests accept it). An order over several records is one row per record sent in one call (`crud` creates a batch in one transaction: all or none), or a child table with a foreign key; lists belong to read models and `Wire` messages.
 2. Errors in `errors.go` and in `statusOf` (404 / 409 / 400).
 3. Method in `module.go`/`crud.go`; handler and `MountOperations` line (resource + every action it performs) in `ops.go`.
 4. Table in `migrate/` and its order test; `view.go` and `ui/` only if it has a screen (following **ui-consistency**).

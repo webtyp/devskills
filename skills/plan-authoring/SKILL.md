@@ -5,6 +5,8 @@ description: How to write the body of a docs/PLAN.md so a less-capable execution
 
 # Plan authoring — the content of `docs/PLAN.md`
 
+**Not for small waves:** ≤ 5 repos with minor changes are detailed in the master and run without a `PLAN.md` (**master-plan** → «Master as the executor's brief»).
+
 Process: **agents-workflow**. Frontmatter and dispatch: **codejob**. Multi-repo orchestration: **master-plan**.
 
 ## The executor has zero context and needs zero design judgment

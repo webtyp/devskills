@@ -127,3 +127,5 @@ and follow the references, or assert on `data-id`.
 - **components** — creating a component in `webtyp/components`
 - **widget-styling** — the stylesheet that reacts to the states bound here
 - **wasm** — stdlib replacements (`webtyp/fmt`, `webtyp/time`, `webtyp/json`)
+
+- **Focus after a press:** `Autofocus()` focuses an element only when nothing else has focus — after a click the pressed button has it, so a field opened by a press is focused with `el.Ref()` + `Focus()` once it is drawn. A field opened from a popover menu (`rowmenu`) is focused after the popover closed, or the browser hands focus back to the menu's button.
