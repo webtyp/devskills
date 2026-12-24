@@ -10,7 +10,7 @@ Writing the text itself: **translations**.
 ## Where dictionaries live
 
 - App: `config/lang.json` holds **configuration only** — `default` and `languages`, no keys. A text is translated once, in the `lang.json` of the library that uses it; an app that needs its own text puts it in a module. `langc sync` moves a translation an app still holds into that library (never overwriting a different one: it reports the conflict).
-- Library: `lang.json` at its module root (no `default`). Run on its own (a demo, no `config/`), the bundle's default is the first of its `languages`.
+- Library: `lang.json` at its module root (no `default`). Run on its own (a demo, no `config/`), the bundle's default is the first of its `languages`. One per module: `langc sync` merges a `lang.json` found in a sub-package into the root one (never overwriting a translation) and deletes it; only a package that embeds its own (`//go:embed lang.json`) keeps it.
 - There is **no** `config/lang.go` and no Go API to register words or force a language: the dictionary's `default` plus the browser's language decide. Never call `lang.OutLang("es")` in an app.
 - `sitec` merges them at build (`langc.BundleTranslations`); the library dictionaries filtered to the app's `languages`. Injected as `<script type="application/json" id="webtyp-lang">`, read once by `webtyp/lang` in the browser.
 
