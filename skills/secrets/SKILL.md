@@ -13,6 +13,7 @@ A secret is any value that grants access: API tokens, private keys, client secre
 - **Personal or development secret → that person's `webtyp/keyring`** (OS credential store; browser: WebCrypto): their Cloudflare bootstrap token, their own dev credentials. Never shared between people.
 - **Not a secret: the local development database.** Postgres on `localhost` with its default user and password grants nothing anyone outside the machine can use; it is written as-is in the app's local-development doc so a new machine can rebuild `.env`. **Production database credentials are never chosen nor seen by a person**: `selfupdate install` generates them on the server.
 - **Never** in `.env`, a committed file, a `docs/PLAN.md`, a log line, a test fixture or a chat message.
+- **`.env` is for configuration, never for secrets** (owner, 2026-12-24): a value that is not a secret and must change without recompiling (the server's SSH address, a port, a feature switch) lives in the project's `.env` (gitignored), read with `webtyp.com/env` (`env.LookupAt(key, root/.env)` from a tool). It is plain configuration: a wizard may write it, a doc may show it.
 
 ## Rules
 

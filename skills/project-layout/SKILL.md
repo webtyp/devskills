@@ -39,7 +39,7 @@ start naming a module that lacks one. How people enter is one line on each side:
 `backend/` or `frontend/` package that only that binary's main imports, never in a tagged file and its pair. Server-only
 migrations list lives in `config/migrations.go`.
 
-STATUS (remove this line when MVP_DEPLOYMENT_ROADMAP closes): an app never commits a `compose.yaml` or `Dockerfile`; for a self-hosted server the target `selfupdate.Server` of `webtyp/selfupdate` generates the compose on the server from `config/deploy.go`. The entry point folder under `web/` determines the deployment target: `web/edge/` → Worker (`goflare.Worker`, `github.Actions`); `web/server/` only → Server (`selfupdate.Server`, `gorelease.Local`).
+An app never commits a `compose.yaml` or `Dockerfile`; for a self-hosted server the target `selfupdate.Server` of `webtyp/selfupdate` generates the compose on the server from `config/deploy.go`. The entry point folder under `web/` determines the deployment target: `web/edge/` → Worker (`goflare.Worker`, `github.Actions`); `web/server/` only → Server (`selfupdate.Server`, `gorelease.Local`).
 
 
 **`appkit` is production only.** It is the piece an app ships: isomorphic (same declaration for server and browser)

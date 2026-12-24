@@ -42,6 +42,9 @@ flowchart TD
 | `backoff` | how long to wait before the next retry (doubles up to a longest delay); never sleeps |
 | `schedule` | periodic tasks: `Task{Name, When, Run}`, `Cron("0 3 * * *")` in the installation's zone, and the `Runner` that remembers each last run (table `scheduled_task`) and catches up once after a shutdown; isomorphic (server and page) |
 | `notify` | alerts (`Alert` with a `msgtype` severity), recipients and the channels that deliver them |
+| `email` | Cloudflare Email Service delivery channel (`notify.Driver`) for `notify` |
+| `whatsapp` | WhatsApp Business Cloud API delivery channel (`notify.Driver`) for `notify` |
+| `alert_manager` | CRUD module over `notify`: stores tenant alerts (`alert_record`), per-person delivery inbox (`alert_delivery`), and channel retries |
 
 ## Rules
 

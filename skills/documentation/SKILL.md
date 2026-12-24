@@ -13,11 +13,11 @@ Every file in `docs/` and `README.md` is written for a **junior developer with z
 2. **Cognitive Load Theory & Progressive Disclosure (Sweller / Nielsen):** Keep `README.md` short (**≤ 150 lines**, never > 200). An oversized README overwhelms the reader. Never duplicate error lists, env var catalogs, or glossary tables in the README — **link concepts inline on first mention** to `docs/*.md`, the Go source file (`layout.go`, `install.go`), or the external standard.
 3. **Diátaxis (Daniele Procida):** Follow cognitive order — *Why it exists* → *Before you start* → *Step-by-step tutorial* → *Documentation map*.
 
-Language follows **dev-protocols**: English in `webtyp/*`, Spanish in `veltylabs/*`. In `webtyp/*`, never use client names or domains; use RFC 2606 (`example.com`, `acme`). Update documentation *before* coding or running `gopush`.
+Language follows **dev-protocols**: English in `webtyp/*`, Spanish in `veltylabs/*` and `cerover/*`. In `webtyp/*`, never use client names or domains; use RFC 2606 (`example.com`, `acme`). Update documentation *before* coding or running `gopush`.
 
 ## Mandatory `README.md` Template (4 Sections in Exact Order, ≤ 150 Lines)
 
-Every repository `README.md` MUST stay concise (≤ 150 lines) and contain these 4 sections in order (translated to Spanish in `veltylabs/*`):
+Every repository `README.md` MUST stay concise (≤ 150 lines) and contain these 4 sections in order (translated to Spanish in `veltylabs/*` and `cerover/*`):
 
 ### 1. `## Why This Exists` (`## ¿Por qué existe?`)
 - Plain-language paragraph naming what the package/app is and when the reader runs into it.
@@ -32,6 +32,7 @@ Every repository `README.md` MUST stay concise (≤ 150 lines) and contain these
 - Every step MUST include three parts:
   1. **Goal:** What you are doing and why, in one plain sentence.
   2. **Command or runnable code:** Copy-pasteable shell commands or a **complete, compilable Go file** (`package`, `import`, declared variables — fragments with undeclared variables are forbidden). Always import `"webtyp.com/fmt"` in Go examples (never stdlib `"fmt"` or `"log"`), and exit `main()` on error with `fmt.Println(err); return` (or `os.Exit(1)` in host CLIs).
+     - **Every shell command is commented:** a `#` line above each command (or group) saying *what* it does, *why* it is needed here, and what each flag means. Mark *where* it runs (laptop, server, container) above each block. Never assume the reader knows a command, a flag or a system concept.
   3. **Expected result:** What appears on screen, on disk, or over HTTP.
 - **Link to code instead of listing constants:** Never copy tables of environment variables, secret files, or exported `Err*` constants into `README.md` — link directly to the Go source files (`[layout.go](layout.go)`, `[install.go](install.go)`, `[apply.go](apply.go)`) and `[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)` where they live.
 

@@ -33,7 +33,7 @@ A screen is **data** (`view.Screen`): a leaf has `Presenter` + `Permission`, a g
 - Forbidden names: `init.go`, `backend.go`, `view.go`, `frontend.go`, `client.go`, `*_wasm.go`.
 - Static check: `webtyp.com/router/layoutscan.VerifyLayout`.
 
-## Reusable modules (`github.com/veltylabs/<m>`)
+## Reusable modules (`github.com/veltylabs/<m>`, or `github.com/cerover/<m>` once in production: **dev-protocols** «Three trees»)
 
 The app writes **no** `modules/<m>/`; it imports `<m>/ui` from its registry. The module repo carries:
 
@@ -63,8 +63,8 @@ A provider calling back (payment return, signed webhook) is a route of **that pr
 
 Each point comes from a real defect (mjosefa-cms audit, 2026-10-28). A module that fails one stays out of the app's registry until fixed in its own repo.
 
-1. Saves with the wire shapes of **module-layout** (`{records}`, `{ids, fields, record}`, `{ids}`) and answers errors through the shared piece, never its own `errors.go`. STATUS (remove this line when MVP_DEPLOYMENT_ROADMAP closes): the shared piece is `webtyp/rpc` (its M2i); until then the 400 carries the field and a 500 never carries `err.Error()`.
-2. One resource per table, named by the framework, never typed as a string. STATUS (remove this line when MVP_DEPLOYMENT_ROADMAP closes): until its M2h ships, a `res*` constant equal to the table's `ModelName()`.
+1. Saves with the wire shapes of **module-layout** (`{records}`, `{ids, fields, record}`, `{ids}`) and answers errors through the shared piece (`webtyp/rpc`: 400 with the field, 500 never carries `err.Error()`), never its own `errors.go`.
+2. One resource per table, named by the framework, never typed as a string: `model.ResourceOf(<Model>)`, and `model.FeatureResource` for what is not a table.
 3. Foreign keys declared: its band of the app's database diagram has no errors and no warnings of its own.
 4. Every screen registered, opened in the module's demo and seen in a screenshot.
 5. Tests that travel through the real codec (real JSON), never a fake writer.

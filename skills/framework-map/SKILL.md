@@ -57,19 +57,38 @@ Sides: unmarked repos are isomorphic (server/edge and browser); `(browser)`, `(s
 | operations | 🟢 `crud` | [crud-module-migration](../crud-module-migration/SKILL.md) |
 | database | 🟢 `storage`, 🟢 `orm`, 🟢 `ddl`, 🟢 `migrate` `(server)`, 🟢 `sqlt` `(server)`, 🟢 `sqlite` `(server)`, 🟢 `postgres` `(server)`, 🟢 `indexdb` `(browser)`, 🟢 `changelog`, 🟢 `columncipher`, 🟢 `dataimport` `(server)` | [isomorphic-libraries](../isomorphic-libraries/SKILL.md) |
 | offline sync | 🔴 `dbsync`, 🟢 `outbox` | none yet |
-| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `schedule`, 🟢 `notify` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
+| events, queues and alerts | 🟢 `events`, 🟢 `externalcalls` `(server)`, 🟢 `backoff`, 🟢 `schedule`, 🟢 `notify` `(server)`, 🟢 `email` `(server)`, 🟢 `whatsapp` `(server)`, 🟢 `securityevent` | [events-queues-and-alerts](../events-queues-and-alerts/SKILL.md) |
 | transport | 🟢 `router`, 🟢 `rpc`, 🟢 `mcp` `(server)`, 🟢 `fetch`, 🟢 `sse`, 🟢 `idempotency`, 🔴 `server` `(server)`, 🔴 `broker` `(server)` | [api-harness](../api-harness/SKILL.md) rules 10–11 |
 | sign-in and permissions | 🔴 `auth`, 🟢 `rbac`, 🟢 `access`, 🟢 `user`, 🟢 `webauthn`, 🟢 `jwt` | [sign-in-and-permissions](../sign-in-and-permissions/SKILL.md), [security-audit-flow](../security-audit-flow/SKILL.md) |
-| screens | 🟢 `view`, 🟢 `form` `(browser)`, 🟢 `components` `(browser)`, 🟢 `widget`, 🟢 `dom` `(browser-base)`, 🟢 `html`, 🟢 `css` `(build)`, 🟢 `svg` `(build)`, 🟢 `icons` `(build)`, 🟢 `avatar` `(browser)`, 🔴 `layout` `(browser)` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
+| screens | 🟢 `view`, 🟢 `form` `(browser)`, 🟢 `components` `(browser)`, 🟢 `widget`, 🟢 `dom` `(browser-base)`, 🟢 `html`, 🟢 `css` `(build)`, 🟢 `svg` `(build)`, 🟢 `icons` `(build)`, 🟢 `avatar` `(browser)`, 🔴 `layout` `(browser)` | [dom-elements](../dom-elements/SKILL.md), [components](../components/SKILL.md), [widget-styling](../widget-styling/SKILL.md), [ui-consistency](../ui-consistency/SKILL.md), [public-site-design](../public-site-design/SKILL.md), [ui-icons](../ui-icons/SKILL.md) |
 | app | 🟢 `appkit`, 🟢 `preferences` (a person's or a device's choices: theme, language, pinned menu; `preferences/mine` keeps the person's on the server, built by `appkit` in any app with a sign-in), each app's `config/` | [project-layout](../project-layout/SKILL.md), [app-server-main](../app-server-main/SKILL.md) |
 | domain values | 🟢 `money`, 🟢 `stock`, 🟢 `network`, 🟢 `country` | [module-layout](../module-layout/SKILL.md) |
 | files and images | 🟢 `files`, 🟢 `disk` `(server)`, 🟢 `opfs` `(browser)`, 🟢 `filetype`, 🟢 `artifacts`, 🔴 `image`, 🔴 `imagemin` `(build)` | [ui-images](../ui-images/SKILL.md) |
 | documents | 🟢 `document`, 🟢 `organization` (the organisation’s name, contact data and logo in the database; feeds the letterhead), 🔴 `pdf`, 🟢 `print` `(browser)`, 🟢 `printhtml`, 🟢 `chart`, 🟢 `qr` | [printable-documents](../printable-documents/SKILL.md) |
 | browser platform | 🟢 `await`, 🟢 `jsvalue`, 🟢 `js` `(browser-base)`, 🟢 `device` `(browser)`, 🟢 `media` `(browser)`, 🔴 `pwa` | [wasm](../wasm/SKILL.md) |
 | AI and voice | 🟢 `agent`, 🟢 `agentcontext`, 🟢 `agenttools` (an entity seen by an agent: `For`, `Run`), 🟢 `webmcp` `(browser)` (registers the open screen's agent tools in the browser's `document.modelContext`; reader side `Available`/`Run`), 🟢 `agentmemory`, 🟢 `agentworker`, 🟢 `agenteval` `(build)`, 🟢 `llm`, 🟢 `qwen`, 🟢 `lfm`, 🟢 `decoder`, 🟢 `encoder`, 🟢 `tokenizer`, 🟢 `nn`, 🟢 `weights`, 🟢 `weightsc` `(build)`, 🟢 `embed`, 🟢 `bekko`, 🟢 `vector`, 🟢 `vectordb`, 🟢 `audio`, 🟢 `phoneme`, 🟢 `stt`, 🟢 `tts`, 🔴 `retrieval` | none yet |
-| build and dev | 🟢 `app`, 🟢 `appkitc`, 🟢 `sitec`, 🟢 `gobuild`, 🟢 `devflow`, 🟢 `devtui`, 🟢 `tui`, 🟢 `devwatch`, 🟢 `devbrowser`, 🟢 `apptest` (stories end to end: `Run` for an app with its server, `RunStaticSite` for a page of a library; the one way to test in the browser), 🟢 `devharness`, 🟢 `devtools`, 🟢 `erd`, 🟢 `sqlmcp`, 🟢 `devskills`, 🟢 `gocheck`, 🟢 `gorun`, 🟢 `command`, 🟢 `modfind`, 🟢 `depfind`, 🟢 `git`, 🟢 `wizard`, 🟢 `markdown`, 🟢 `kvdb`, 🟢 `installer`, 🟢 `goinstall`, 🟢 `tinygo`, 🟢 `wasmbrowsertest`, 🟢 `screenshot` `(build)` | [webtyp-app](../webtyp-app/SKILL.md), [testing](../testing/SKILL.md) |
-| deploy | 🟢 `deploy`, 🟢 `goflare`, 🟢 `cloudflare`, 🟢 `github`, 🟢 `ghaction`, 🟢 `gorelease`, 🟢 `sitepub`, 🟢 `selfupdate`, 🟢 `update` `(build/server)` | [app-rest-edge](../app-rest-edge/SKILL.md), [secrets](../secrets/SKILL.md), [binary-release](../binary-release/SKILL.md) |
+| build and dev | 🟢 `app`, 🟢 `appkitc`, 🟢 `sitec`, 🟢 `gobuild`, 🟢 `devflow`, 🟢 `devtui`, 🟢 `tui`, 🟢 `devwatch`, 🟢 `devbrowser`, 🟢 `vm` `(server)` (local QEMU/KVM virtual machines over CoW `qcow2` + `cloud-init` + SSH for testing provisioning and installers), 🟢 `apptest` (stories end to end: `Run` for an app with its server, `RunStaticSite` for a page of a library; the one way to test in the browser), 🟢 `devharness`, 🟢 `devtools`, 🟢 `erd`, 🟢 `sqlmcp`, 🟢 `devskills`, 🟢 `gocheck`, 🟢 `gorun`, 🟢 `command`, 🟢 `modfind`, 🟢 `depfind`, 🟢 `git`, 🟢 `wizard`, 🟢 `markdown`, 🟢 `kvdb`, 🟢 `installer`, 🟢 `goinstall`, 🟢 `tinygo`, 🟢 `wasmbrowsertest`, 🟢 `screenshot` `(build)` | [webtyp-app](../webtyp-app/SKILL.md), [testing](../testing/SKILL.md) |
+| deploy | 🟢 `deploy`, 🟢 `goflare`, 🟢 `cloudflare`, 🟢 `tailscale` `(server)` (Tailscale v2 API: single-use auth keys and device key expiry), 🟢 `github`, 🟢 `ghaction`, 🟢 `gorelease`, 🟢 `sitepub`, 🟢 `selfupdate`, 🟢 `update` `(build/server)` | [app-rest-edge](../app-rest-edge/SKILL.md), [secrets](../secrets/SKILL.md), [binary-release](../binary-release/SKILL.md) |
 | examples | 🟢 `goflare-demo`, 🟢 `website` | — |
+
+## Pre-built modules (`config.App.Modules`)
+
+Ready-to-mount `crud` modules shipped by `webtyp` (each exports `Definition`, backend `New`, `migrate`, and `ui/`):
+
+| Module | What it gives an app |
+|---|---|
+| 🟢 `access` | users, roles and audit (sign-in & permissions) |
+| 🟢 `organization` | organisation name, contact data and logo (feeds letterheads and public site) |
+| 🟢 `palette` | colour palette shared across the app and its modules |
+| 🟢 `business_calendar` | opening hours, holidays and closures |
+| 🟢 `alert_manager` | tenant alerts, per-person inbox and delivery retries over `notify` |
+| 🟢 `chat_room` | internal 1:1, group and broadcast messaging over `crud` + `sse` |
+| 🟢 `editorial` | draft → review → approved → published editorial workflow |
+| 🟢 `publicsite` | public website fed by `PublicKind`/`PublicRole` fields of app modules, themed via `layout/landing` + `widgetstyle`, published via `sitepub` |
+| 🟢 `selfupdate/updates` | self-update check and apply screen |
+| 🟢 `appsecrets` | server-side secret configuration (`(server)`) |
+
+Auto-mounted by `appkit` when sign-in is enabled (never listed in `config.App.Modules`): `auth/authority`, `preferences/mine`.
 
 **Why each 🔴** (found in the imports of non-test code; a mark leaves when its repo is fixed):
 - `auth`: the contract (root package), the server module (`authority`), seven modes and their browser halves in one repo: a contract and its implementations together ([api-design](../api-design/SKILL.md) gate 4).
