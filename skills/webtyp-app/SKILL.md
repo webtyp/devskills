@@ -1,23 +1,35 @@
 ---
 name: webtyp-app
-description: The global webtyp MCP daemon — starting it, starting a project headless, the human TUI, IDE auto-config, auth token, HTTP endpoints and diagnostics when the MCP does not answer. Use when working with the webtyp development environment.
+description: The global webtyp MCP daemon — starting it, isolated headless browser sessions per agent (Mcp-Session-Id, browser_show_window/browser_hide_window), the human TUI (webtyp dev), IDE auto-config, auth token, HTTP endpoints and diagnostics when the MCP does not answer. Use when working with the webtyp development environment.
 ---
 
 # webtyp/app — the dev daemon
 
-- **The agent talks to projects only through the global MCP server on `127.0.0.1:6060`** (never reachable from the network). Not running → `webtyp mcp` (a subcommand, as `webtyp help` shows in v0.7.33; run it from inside a Go module, e.g. the project root — elsewhere it exits with "not a Go module").
-- Up to 5 projects run at once on ports `:8080`–`:8084`, each on its own port, on `127.0.0.1` only (a `-tags dev` server signs in by itself); `WEBTYP_DEV_NETWORK=1` opens it to the network to try it from a phone, without autologin there. `start_development` adds a project; `list_development` lists running projects; `stop_development` stops one (or all without argument); `stop_server` stops only the server (the browser tab stays open) to test offline mode, and `start_development` starts it again on the same address. `project` argument selects the target for `app_info` and `app_get_logs` (omitted = project used last). Closing a client terminal (`Ctrl+C`) stops only that terminal's project; the daemon stays up until `webtyp stop`. When the binary changes on disk, the daemon snapshots running projects (`projects.json`), relaunches, and restores them.
+- **The agent talks to projects only through the global MCP server on `127.0.0.1:6060`** (never reachable from the network). Not running → `webtyp mcp` (from inside a Go module, e.g. the project root — elsewhere it exits with "not a Go module").
+- Up to 5 projects run at once on ports `:8080`–`:8084`, each on its own port, on `127.0.0.1` only (a `-tags dev` server signs in by itself); `WEBTYP_DEV_NETWORK=1` opens it to the network to try it from a phone, without autologin there. `start_development` adds/attaches a project; `list_development` lists running projects (`*` marks **your** session's active project); `stop_development` stops one (or all without argument); `stop_server` stops only the server (tabs stay open) to test offline mode, and `start_development` starts it again on the same address. `project` selects the target for `app_info` and `app_get_logs` (omitted = your session's active project). When the binary changes on disk, the daemon snapshots running projects (`projects.json`), relaunches, and restores them.
 - STATUS (remove this line when TUI_STAGES_MASTER_PLAN closes): today each case calls `SetActiveTab` and migration runs inside BUILD. Decided: tabs in stage order WIZARD → SECRETS → DATABASE → BUILD → DEPLOY → MCP, `webtyp dev` opens the first with something pending (else BUILD), DATABASE lists leftover columns with data and asks before dropping; MCP `db_migrate_plan` / `db_drop_column`.
 - Start a project with the MCP tool `start_development` (headless). **Never run `webtyp` in a shell to start a project.**
 - **Module/library demo:** never write a hand-rolled `cmd/demo` or `web/` folder; declare `func Demo() (view.Demo, error)` in `seed/demo.go` (no tag; browser-only code it needs lives in a `frontend/` package) and start the repo with `start_development` — `webtyp` builds the browser main outside the repo and serves `RenderJS()` and `ArtifactSources()` automatically (see **app-modules** → «Reusable modules»).
-- Tools are registered once at startup and self-describe via `tools/list`; `browser_*` tools answer "not ready" until a project is active.
-- The human runs `webtyp dev` (TUI, SSE log viewer).
+- Tools are registered once at startup and self-describe via `tools/list`; `browser_*` tools answer "not ready" until your session attaches to a project with `start_development`.
+
+## Isolated headless browser per agent (MCP sessions)
+
+- **Every MCP client gets its own isolated session via `Mcp-Session-Id`** (assigned on `initialize`, echoed on `POST /mcp`, closed on `DELETE /mcp` or after 30 min idle): own active project (`*`), own `db_*` database (`sqlmcp`), and own headless incognito `BrowserContext` (`devbrowser.SessionPool`, pinned to the local dev cert via `FlagSPKIList`). Concurrent agents never fight over tabs, cookies, viewport emulation, console/network/error buffers, or the OS clipboard.
+- **Headless by default — never interrupt the human:** call `start_development` on your project to bind your session and open your headless tab. Never open a visible window unprompted.
+- **Showing live on request:** when the developer asks to see what you are looking at («muéstrame»), call `browser_show_window` — it promotes **only your session** to a visible Chrome window at your current URL and viewport while other agents keep running headless. Call `browser_hide_window` when done (or if the developer closes the window manually, your next `browser_*` call transparently resumes headless).
+- **Human TUI (`webtyp dev`):** opens a separate visible Chrome window on that project's current agent URL without disturbing headless agents. Elements the developer `Alt+click`s in that window flow into `browser_get_selected_element` for headless agents on the same project. Exiting `webtyp dev` (`Ctrl+C`, `detach_tui`) closes only the human window and keeps the project running if any MCP session still uses it (`webtyp stop` stops the daemon).
 
 ## After every change — look before saying it works (owner rule, 2026-11-23)
 
 When a change is done, read `app_get_logs` (build and server lines) and the browser's `browser_get_console` and
 `browser_get_errors` through the webtyp MCP, and open the screen the change touches. A change is not finished while a
 build fails, a panic shows or the screen was not looked at; a daemon that did not rebuild is `restart_development`.
+
+## Trying a change in the `webtyp` binary — `goinstall`, never publish (owner rule, 2026-12-24)
+
+The owner's `webtyp` is always a test build: to try a change in `app` or a library it uses (`devflow`, `goflare`,
+`deploy`…), add a local `replace` in `webtyp/app` and run `goinstall` there; the owner restarts the TUI. Publish with
+`gopush` only when the owner asks.
 
 ## Design & UI discussions — verify against the live project via MCP (owner rule, 2026-11-29)
 
@@ -47,16 +59,16 @@ public address.
 
 | Route | Auth | Purpose |
 |---|---|---|
-| `POST /mcp` | Bearer | JSON-RPC 2.0 MCP + `webtyp/*` methods |
+| `POST /mcp` · `DELETE /mcp` | Bearer | JSON-RPC 2.0 MCP (`Mcp-Session-Id`) + `webtyp/*` methods · close session |
 | `GET /logs` | Bearer | SSE log stream |
-| `GET /webtyp/state` · `POST /webtyp/action` | Bearer | TUI state · key actions (`q`, `r`, start, stop, restart) |
+| `GET /webtyp/state` · `POST /webtyp/action` | Bearer | TUI state · key actions (`q`, `r`, start, stop, restart, detach_tui) |
 | `GET /version` | — | daemon version |
 
 ## MCP does not answer
 
 ```bash
 curl http://127.0.0.1:6060/mcp -H "Content-Type: application/json" -H "Authorization: Bearer $(cat ~/.config/webtyp/api_key)" \
-  -d '{"jsonrpc":"2.0","method":"initialize","id":"1","params":{"protocolVersion":"2024-11-05","clientInfo":{"name":"t","version":"0"}}}'
+  -d '{"jsonrpc":"2.0","method":"initialize","id":"1","params":{"protocolVersion":"2025-11-25","clientInfo":{"name":"t","version":"0"}}}'
 webtyp mcp                                    # not running → start it (from a Go module dir)
 grep -A5 mcpServers ~/.claude.json            # check the IDE entry
 ```
@@ -70,9 +82,7 @@ its **MCP** tab, the one `webtyp dev` shows. Read it from the agent, never guess
 timeout 4 curl -sN http://127.0.0.1:6060/logs -H "Authorization: Bearer $(cat ~/.config/webtyp/api_key)" > logs.txt
 ```
 
-`browser_*` answering «browser is not open» while the project serves: the daemon opens its browser headless for the
-agent and visible only when `webtyp dev` sends `browser_show` (`app/daemon.go` `applyBrowserTo`). A tool that stays
-unusable with only the daemon running is a defect of `app` (**bug-fix-flow**), not a step to hand to the user.
+`browser_*` answering «browser is not open» while the project serves: your MCP session has not bound to the project yet (call `start_development` with `project_path`, which opens your headless `BrowserContext` via `app/daemon_sessions.go` `openSessionBrowser`). A tool that stays unusable after `start_development` is a defect of `app` (**bug-fix-flow**), not a step to hand to the user.
 
 ## Rebuild on save — the order is the contract
 

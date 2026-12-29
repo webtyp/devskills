@@ -12,6 +12,7 @@ Background, prior art and rejected alternatives: `webtyp/docs/UI_CONSISTENCY_DES
 
 - **Fields → `form`.** A module declares a model; `form.New(model)` draws it. Never a hand-written `Input(...)` or a field stylesheet in a module.
 - **Module title → `platformd`** (`<h1>` in the header, large, beside the app's mark; the app's name and version live in the panel the mark opens, never beside the title). Content has only `<h2>` via `widgetstyle.Heading()`; no component fixes a title's size or weight.
+- **The app header belongs to the app and the user** (module title, help, user menu): a module puts no button there; its actions (e.g. «Publish») live inside its own screen (owner rule, 2026-12-29).
 - A module's own pieces nobody reuses (floor plan, schedule editor) are styled in the module.
 
 ## A module explains itself (user rule, 2026-10-20)

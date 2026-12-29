@@ -59,6 +59,6 @@ The planner writes everything above `## Resultado`; the executor writes only und
 3. Copy each `🚫` to «Bloqueos» and decide: fix the plan, reassign, or ask the owner (only for the three owner cases).
 4. Fill every empty work file with the next free steps.
    - **Never two executors in the same repo at once**, never two steps that edit the same file.
-   - **The live app is one**: steps that use the MCP `webtyp` (`start_development`, `browser_*`, `db_query`) go to one executor only.
+   - **MCP `webtyp` is isolated per agent session** (**webtyp-app**): different executors can run `start_development`, `browser_*` (headless by default) and `db_*` concurrently on different projects; still never assign two executors to edit or mutate the same project/DB at once.
 6. **Questions for the owner stop everyone** (owner, 2026-12-16): when a `P<n>` is written, put `DETENTE` at the top of every `EXEC_*.md`, wait until each says `detenido`, start no timer of your own and give the owner the questions in one message. After his answers, remove `DETENTE` and give him the executors' prompts again.
 5. **The board only shrinks**: finished rows leave, solved blockers leave, `wc -l` ≤ 200. When every step left waits on the owner, write it in the status line and tell him once what he must decide; after 30 min with nothing to review or assign, stop too.

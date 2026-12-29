@@ -51,7 +51,7 @@ Then fill the empty values and run `gotest`.
 ## The 9 extraction rules
 
 1. `lang.Translate("…")`, `lang.Text("…")`
-2. `fmt.Err("…")` and `model.{Invalid,NotFound,Conflict}` constants or conversions
+2. `fmt.Err("…")` and `model.{Invalid,NotFound,Conflict,Forbidden,Unreachable}` constants or conversions
 3. `model.Field` `Label` (or `Name` with `_` → space when no Label) — never inside a `model.Definition{Wire: true}` (a transport format)
 4. `fmt.KeyValue{Value: "…"}` passed to `webtyp.com/input`
 5. `input.SetPlaceholder("…")`, `input.SetTitle("…")`
