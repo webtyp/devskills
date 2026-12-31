@@ -17,6 +17,14 @@ Per-library plans: **plan-authoring**; their loop: **codejob**.
 
 **Hard limit: 200 lines.** Check with `wc -l` after every edit. Over the limit means something that belongs elsewhere is still in it: move it out before adding anything.
 
+## One master = one chat window (owner rule, 2026-12-31)
+
+The owner opens one chat per master. So a master carries **everything that chat needs**, and the chat never has to open another master to work or to ask:
+
+- **A question lives in the master whose work it blocks**, written there in full (options, code, recommendation). Never «waits for P58 in <other master>»: the owner opens this one, sees «no questions» and cannot answer. A question that blocks two masters means they are one wave: merge them.
+- **No work spread over two masters.** A row belongs to exactly one; the other keeps at most a link in `Relación con otras olas`, with nothing to do or answer there.
+- **A master that only keeps leftovers is closed:** each leftover moves to the master that will do it, links and `STATUS` lines are fixed, and the file is deleted. Never keep a master whose only job is to order other masters once that wave is over.
+
 ## Always resumable in a new chat (owner rule, 2026-11-19)
 
 Long chats grow until the agent loses focus; the owner prefers to **start a new chat from the master**. So every master is resumable alone **at the end of every turn that changed state** — not only when the chat drifts. A new agent reading only the master (and the skills it names) must be able to continue without asking. Checklist:
